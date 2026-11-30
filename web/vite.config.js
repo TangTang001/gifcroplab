@@ -13,6 +13,7 @@ export default defineConfig({
     resize: fileURLToPath(new URL('./resize-gif/index.html', import.meta.url)),
     compress: fileURLToPath(new URL('./compress-gif/index.html', import.meta.url)),
     sticker: fileURLToPath(new URL('./whatsapp-sticker-maker/index.html', import.meta.url)),
+    imageToGif: fileURLToPath(new URL('./image-to-gif/index.html', import.meta.url)),
     privacy: fileURLToPath(new URL('./privacy/index.html', import.meta.url)),
     licenses: fileURLToPath(new URL('./licenses/index.html', import.meta.url)),
   } } },

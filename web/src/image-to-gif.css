@@ -1,0 +1,35 @@
+.image-to-gif-page .image-input { padding-bottom: 16px; }
+.image-to-gif-page .image-drop { min-height: 138px; height: auto; padding: 0; }
+.image-drop .drop-upload { min-height: 138px; height: auto; padding: 18px; }
+.image-drop #file-help { line-height: 1.45; }
+.frame-list { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.frame-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: grab;
+}
+.frame-row img { width: 44px; height: 44px; object-fit: contain; background: var(--canvas-bg); border-radius: 4px; }
+.frame-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; }
+.frame-actions { display: flex; gap: 4px; }
+.frame-actions .button { min-height: 44px; min-width: 44px; padding: 0; font-size: 17px; }
+.image-settings { margin: 0; }
+.image-settings input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+}
+.image-settings .resize-target { margin-top: 6px; }
+.image-settings .resize-target:empty { display: none; }
+.image-to-gif-page progress { display: block; width: 100%; margin-top: 10px; accent-color: var(--primary); }
+.image-to-gif-page #cancel { width: 100%; margin-top: 8px; }

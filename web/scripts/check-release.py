@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 dist = root / 'dist'
 origin = 'https://gifcroplab.com'
-pages = {'/': 'index.html', '/crop-gif-to-circle/': 'crop-gif-to-circle/index.html', '/resize-gif/': 'resize-gif/index.html', '/compress-gif/': 'compress-gif/index.html', '/whatsapp-sticker-maker/': 'whatsapp-sticker-maker/index.html', '/privacy/': 'privacy/index.html', '/licenses/': 'licenses/index.html'}
+pages = {'/': 'index.html', '/crop-gif-to-circle/': 'crop-gif-to-circle/index.html', '/resize-gif/': 'resize-gif/index.html', '/compress-gif/': 'compress-gif/index.html', '/whatsapp-sticker-maker/': 'whatsapp-sticker-maker/index.html', '/image-to-gif/': 'image-to-gif/index.html', '/privacy/': 'privacy/index.html', '/licenses/': 'licenses/index.html'}
 
 
 class Page(HTMLParser):
@@ -58,6 +58,10 @@ for url, name in pages.items():
     assert page.noindex == (url == '/licenses/'), name
     if url in {'/', '/compress-gif/'}:
         assert '/whatsapp-sticker-maker/' in page.refs, name
+    if url in {'/', '/crop-gif-to-circle/', '/resize-gif/', '/compress-gif/', '/whatsapp-sticker-maker/'}:
+        assert '/image-to-gif/' in page.refs, name
+    if url == '/image-to-gif/':
+        assert '/compress-gif/' in page.refs and '/video-to-gif/' not in page.refs, name
     if url not in {'/privacy/', '/licenses/'}:
         markup, = page.structured_data
         assert markup['@context'] == 'https://schema.org', name
@@ -87,7 +91,9 @@ not_found.feed((dist / '404.html').read_text(encoding='utf-8'))
 assert not_found.noindex and not_found.h1 == 1 and not not_found.canonical, '404.html'
 assert '/' in not_found.refs, '404 must link home'
 for ref in not_found.refs:
-    assert ref.startswith('/') and target(ref).is_file(), ('404.html', ref)
+    parsed = urlparse(ref)
+    if parsed.scheme and parsed.netloc != 'gifcroplab.com': continue
+    assert parsed.path.startswith('/') and target(parsed.path).is_file(), ('404.html', ref)
 assert 'Sitemap: ' + origin + '/sitemap.xml' in (dist / 'robots.txt').read_text()
 for name, size in [('social.png', (1200, 630)), ('apple-touch-icon.png', (180, 180)), ('favicon.png', (32, 32))]:
     data = (dist / name).read_bytes()
