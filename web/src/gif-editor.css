@@ -1,24 +1,82 @@
 .gif-editor-intro{padding-top:20px}
-.gif-editor-drop{height:190px;min-height:0;margin:16px 22px;border:1px dashed var(--border);border-radius:7px}
-.gif-editor-status{margin:0;padding:0 22px;color:var(--muted)}
-.gif-editor-preview{padding-top:12px}
-.gif-editor-preview .result-image{
+.gif-editor-grid .file-bar{flex-wrap:nowrap}
+.gif-editor-grid .file-actions{padding-top:10px;flex-wrap:wrap}
+.gif-editor-sidebar{min-width:0}
+.gif-editor-sidebar h3{font-size:16px;margin:0 0 8px}
+.gif-editor-status{margin:0;color:var(--muted);font-size:12px}
+.gif-editor-status:not(:empty){padding-bottom:12px}
+.gif-editor-grid .image-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  box-shadow:none;
+}
+.gif-editor-grid .image-wrap::after{content:none}
+.gif-editor-grid .image-wrap img{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
   background:repeating-conic-gradient(#e2e8f0 0% 25%,#f8fafc 0% 50%) 0 0/16px 16px;
 }
-.gif-editor-metadata{display:grid;grid-template-columns:1fr auto;gap:10px 18px;margin:0}
-.gif-editor-metadata dt{color:var(--muted)}
-.gif-editor-metadata dd{margin:0;font-weight:600}
-.gif-editor-actions{padding:16px 22px 22px;border-top:1px solid var(--border)}
-.gif-editor-actions h3{margin:0;font-size:16px}
-.gif-editor-actions p{margin:4px 0 16px;color:var(--muted)}
-.gif-editor-cards,.gif-editor-related{margin:0;padding:0;list-style:none}
-.gif-editor-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:10px}
-.gif-editor-cards a{display:grid;align-content:start;gap:4px;height:100%;padding:12px;border:1px solid var(--border);border-radius:7px}
-.gif-editor-cards a:hover,.gif-editor-cards a:focus-visible{background:var(--selected-bg);border-color:var(--primary)}
-.gif-editor-cards strong{color:var(--primary)}
-.gif-editor-cards span{color:var(--muted)}
+.gif-editor-metadata{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:2px 5px;
+  max-width:75%;
+  margin:0;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.gif-editor-metadata div{display:flex;align-items:center;gap:5px}
+.gif-editor-metadata div+div::before{content:"";width:2px;height:2px;border-radius:50%;background:currentColor}
+.gif-editor-metadata dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gif-editor-metadata dd{margin:0;white-space:nowrap}
+.gif-editor-actions p{margin:0 0 10px;color:var(--muted);font-size:12px}
+.gif-editor-tools,.gif-editor-related{margin:0;padding:0;list-style:none}
+.gif-editor-tools{
+  max-block-size:21rem;
+  overflow-y:auto;
+  scroll-padding-block:4px;
+  padding:4px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface);
+}
+.gif-editor-tools li+li{border-top:1px solid var(--border)}
+.gif-editor-tools a{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  min-height:54px;
+  padding:8px;
+  border-radius:6px;
+  cursor:pointer;
+  color:var(--muted);
+  font-size:12px;
+  transition:background-color .15s ease;
+}
+.gif-editor-tools strong{display:block;color:var(--ink);font-size:13px}
+.gif-tool-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--selected-bg);color:var(--primary)}
+.gif-tool-icon svg{width:17px;height:17px}
+.gif-editor-tools .gif-tool-arrow{width:16px;height:16px;color:var(--primary)}
+.gif-editor-tools a:hover,.gif-editor-tools a:focus-visible{background:var(--selected-bg)}
+.gif-editor-tools a:active .gif-tool-icon{background:var(--primary);color:var(--surface)}
+.gif-editor-tools a:hover strong,.gif-editor-tools a:focus-visible strong{text-decoration:underline}
+.gif-editor-tools a:focus-visible{outline-offset:-2px}
 .gif-editor-related{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(prefers-reduced-motion:reduce){.gif-editor-tools a{transition:none}}
 @media(max-width:620px){
-  .gif-editor-drop{height:155px;margin:13px}
-  .gif-editor-status,.gif-editor-actions{padding-inline:13px}
+  .header-inner .tool-navigation.gif-editor-navigation{gap:8px}
+  .tool-navigation.gif-editor-navigation .gif-editor-guide-link{display:inline-flex;white-space:nowrap}
+}
+@media(max-width:375px){
+  .header-inner:has(.gif-editor-navigation) .brand>span:last-child{display:none}
 }

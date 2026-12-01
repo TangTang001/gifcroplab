@@ -1,4 +1,6 @@
 import { GifClient, readGIFFile } from './gif/client.js';
+import { compressToTarget } from './gif/compress-target.js';
+import { receiveEditorGIF } from './gif/editor-transfer.js';
 import { GifError, normalizeError } from './gif/errors.js';
 import { inspectGIF } from './gif/inspect.js';
 import { scaleDimension } from './gif/resize.js';
@@ -15,6 +17,20 @@ const submit = $('compress-submit');
 const file = $('file');
 const example = 'gif-compress-aurora-before.gif';
 const exampleButton = document.querySelector('[data-compress-example]');
+const targetSize = form.elements.targetSize;
+const targetUnit = form.elements.targetUnit;
+const mode = form.elements.compressionMode;
+const manualSettings = $('manual-compress-settings');
+const customTargetControls = $('custom-target-controls');
+const targetReport = $('target-report');
+const targetOutcome = $('target-outcome');
+const attemptsList = $('attempts-list');
+const presets = {
+  discord: { bytes: 20_000_000, maxFrames: Infinity },
+  slack: { bytes: 128_000, maxFrames: 50 },
+  whatsapp: { bytes: 500_000, maxFrames: Infinity },
+};
+const sizeNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
 let source, sourceURL, resultURL;
 let busy = false;
 
@@ -55,6 +71,20 @@ function settings() {
 
 function updateSettings() {
   clearResult();
+  clearAttempts();
+  const isManual = mode.value === 'manual';
+  const hasCustomTarget = mode.value === 'target';
+  manualSettings.hidden = manualSettings.disabled = !isManual;
+  customTargetControls.hidden = targetSize.disabled = targetUnit.disabled = !hasCustomTarget;
+  const help = $('target-size-help');
+  help.hidden = isManual;
+  help.textContent = mode.value === 'slack'
+    ? 'Automatically target 128 KB and at most 50 frames.'
+    : 'Compression settings are chosen automatically.';
+  updateOutputSummary();
+}
+
+function updateOutputSummary() {
   const summary = $('compress-target');
   summary.textContent = '';
   if (!source) return;
@@ -63,6 +93,50 @@ function updateSettings() {
   const width = scaleDimension(meta.width, scale / 100);
   const height = scaleDimension(meta.height, scale / 100);
   summary.textContent = `Output: ${width} × ${height} px · ${Math.ceil(meta.frames.length / step)} frames`;
+}
+
+function clearAttempts() {
+  targetReport.hidden = true;
+  targetOutcome.textContent = '';
+  attemptsList.replaceChildren();
+}
+
+function targetFileSize(bytes) {
+  return `${sizeNumber.format(bytes / 1000)} KB`;
+}
+
+function describeOptions({ scale, colors, step }) {
+  const palette = colors ? `up to ${colors} colors` : 'original colors';
+  const frames = step === 1 ? 'all frames' : `every ${step === 2 ? '2nd' : step === 3 ? '3rd' : `${step}th`} frame`;
+  return `${scale}% size, ${palette}, ${frames}`;
+}
+
+function showAttempt({ index, settings, size, frames, error }) {
+  let item = attemptsList.children[index - 1];
+  if (!item) {
+    item = document.createElement('li');
+    attemptsList.append(item);
+    message(`Trying compression settings ${index}…`);
+  }
+  const result = size === undefined ? error || 'Working…' : `${targetFileSize(size)} · ${frames} ${frames === 1 ? 'frame' : 'frames'}`;
+  item.textContent = `${describeOptions(settings)} · ${result}`;
+}
+
+async function runTarget(target) {
+  targetReport.hidden = false;
+  const { best, matched, attempts, timedOut, stopped } = await compressToTarget(client, source, target, showAttempt);
+  const count = `${attempts} ${attempts === 1 ? 'attempt' : 'attempts'}`;
+  const stopMessage = timedOut ? 'Stopped after reaching the 60-second limit. ' : stopped ? `${stopped.message} ` : '';
+  if (!best) {
+    targetOutcome.textContent = `${stopMessage}No result after ${count}. Try a shorter or smaller source GIF.`;
+    return undefined;
+  }
+  const size = targetFileSize(best.result.bytes.length);
+  const options = describeOptions(best.settings);
+  targetOutcome.textContent = matched
+    ? `Target met on attempt ${best.index}. Final size ${size} with ${options}.`
+    : `${stopMessage}Target not met after ${count}. Smallest result was ${size} on attempt ${best.index}, with ${options}. Try a tighter crop or a shorter animation.`;
+  return best.result;
 }
 
 function fileSize(bytes) {
@@ -77,11 +151,27 @@ form.onchange = () => {
 form.onsubmit = async event => {
   event.preventDefault();
   if (!source || busy) return;
+  let target = presets[mode.value];
+  if (mode.value === 'target') {
+    const bytes = Math.floor(targetSize.valueAsNumber * Number(targetUnit.value));
+    if (!Number.isSafeInteger(bytes) || bytes < 1) {
+      message('Enter a target size greater than zero.', true);
+      targetSize.focus();
+      return;
+    }
+    target = { bytes, maxFrames: Infinity };
+  }
   clearResult();
+  clearAttempts();
   setBusy(true);
   message('Compressing GIF…');
   try {
-    const { bytes, meta, details } = await client.compress(source.buffer, settings());
+    const result = target ? await runTarget(target) : await client.compress(source.buffer, settings());
+    if (!result) {
+      message('No compressed GIF is ready. See the compression attempts below.', true);
+      return;
+    }
+    const { bytes, meta, details } = result;
     resultURL = URL.createObjectURL(new Blob([bytes], { type: 'image/gif' }));
     preview.src = resultURL;
     await preview.decode();
@@ -151,6 +241,7 @@ async function openGIF(name, read, isExample = false) {
     message('Ready to compress.');
     setBusy(false);
     form.elements.scale.focus({ preventScroll: true });
+    return true;
   } catch (error) {
     const text = isExample ? 'Could not open the example. Try again or choose a local GIF.' : normalizeError(error).message;
     $('file-error').textContent = text;
@@ -215,4 +306,8 @@ addEventListener('pagehide', event => {
   client.close();
   clearResult();
   if (sourceURL) URL.revokeObjectURL(sourceURL);
+});
+
+receiveEditorGIF(async file => {
+  if (await openGIF(file.name, () => readGIFFile(file))) form.requestSubmit(submit);
 });

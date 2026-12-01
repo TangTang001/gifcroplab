@@ -5,7 +5,8 @@ import { inspectGIF } from './inspect.js';
 import { scaleDimension, validateResize } from './resize.js';
 
 export async function compressGIF(buffer, meta, { colors, scale, step }, limits) {
-  if (![0, 128, 64, 32].includes(colors) || ![100, 75, 50].includes(scale) || ![1, 2, 3].includes(step)) {
+  if (![0, 128, 64, 32].includes(colors) || ![100, 75, 50, 40].includes(scale) ||
+      !Number.isInteger(step) || step < 1 || step > 10) {
     throw new GifError('INVALID_COMPRESSION');
   }
   if (meta.plainText) throw new GifError('UNSUPPORTED_COMPRESSION');

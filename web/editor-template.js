@@ -19,10 +19,12 @@ export function editorTemplate() {
       const path = '/' + relative(root, filename).split(sep).join('/');
       const heading = editorHeadings[path];
       if (!heading) return html;
-      const current = path === '/gif-editor/index.html' ? ' aria-current="page"' : '';
+      const cropperCurrent = path === '/index.html' ? ' aria-current="page"' : '';
+      const editorCurrent = path === '/gif-editor/index.html' ? ' aria-current="page"' : '';
       return html
         .replace('<!-- editor-heading -->', `<h2 id="editor-title">${heading}</h2>`)
-        .replace('<!-- gif-editor-link -->', `<a href="/gif-editor/"${current}>GIF Editor</a>`);
+        .replace('<!-- gif-cropper-link -->', `<a class="cropper-nav-link" href="/"${cropperCurrent}>GIF Cropper</a>`)
+        .replace('<!-- gif-editor-link -->', `<a href="/gif-editor/"${editorCurrent}>GIF Editor</a>`);
     },
   };
 }
