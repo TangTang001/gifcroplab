@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/src/styles.css">
+<link rel="stylesheet" href="/src/image-to-gif.css">
+<title>Image to Gif Converter — Turn Photos into an Animated GIF | GIF Crop Lab</title>
+<meta name="description" content="Convert 2–20 JPG, PNG, WebP, or single-frame GIF images into an animated GIF. Set frame timing, loop count, and size. Files stay on your device.">
+<link rel="canonical" href="https://gifcroplab.com/image-to-gif/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2563eb">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Image to GIF",
+      "url": "https://gifcroplab.com/image-to-gif/",
+      "description": "Convert 2–20 JPG, PNG, WebP, or single-frame GIF images into an animated GIF. Set frame timing, loop count, and size. Files stay on your device.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": 0 }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "GIF Cropper", "item": "https://gifcroplab.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Image to GIF", "item": "https://gifcroplab.com/image-to-gif/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#editor">Skip to the editor</a>
+<svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+</defs></svg>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="/" aria-label="GIF Crop Lab home"><span class="brand-icon"><svg><use href="#i-crop"/></svg></span><span>GIF Crop <span class="brand-accent">Lab</span></span></a>
+  <nav class="tool-navigation" aria-label="Main navigation"><details class="gif-tools"><summary>GIF Tools</summary><div class="gif-tools-links"><a href="/">GIF Cropper</a><a href="/crop-gif-to-circle/">Circle GIF Cropper</a><a href="/resize-gif/">Resize GIF</a><a href="/compress-gif/">Compress GIF</a><a href="/whatsapp-sticker-maker/">Sticker Maker</a><a href="/image-to-gif/" aria-current="page">Image to GIF</a></div></details><a class="section-link" href="#how-it-works">How it works</a><a class="section-link" href="#questions">FAQ</a></nav>
+  <span class="local-note"><svg><use href="#i-lock"/></svg> Files stay on your device</span>
+</div></header>
+<main class="resize-page image-to-gif-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">GIF Cropper</a></li><li aria-current="page">Image to GIF</li></ol></nav>
+  <section class="intro">
+    <h1>Image to GIF</h1>
+    <p class="intro-description">Turn 2–20 static images into one animated GIF. Set the frame order, speed, and size in your browser.</p>
+  </section>
+  <section class="workspace" id="editor" aria-labelledby="editor-title">
+    <div class="workspace-top"><div class="workspace-title"><h2 id="editor-title">GIF editor</h2></div></div>
+    <p id="file-error" class="file-error" role="alert"></p>
+    <div class="editor-grid" data-clarity-mask="true">
+      <div class="canvas-column image-input">
+        <div class="file-bar">
+          <span id="image-count" role="status">0 / 20 images</span>
+          <div class="image-actions" id="image-actions" hidden>
+            <button class="button" id="move-left" type="button" aria-label="Move selected image left" title="Move selected image left">←</button>
+            <button class="button" id="move-right" type="button" aria-label="Move selected image right" title="Move selected image right">→</button>
+            <button class="button" id="add-images" type="button">Add images</button>
+          </div>
+        </div>
+        <div class="stage drop-stage image-drop" id="stage">
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" multiple hidden>
+          <button class="drop-upload" id="choose" type="button" aria-describedby="file-help">
+            <span class="button primary">Choose images</span><span id="file-help">Or drop files here. JPG, PNG, WebP, or single-frame GIF. Up to 20 MiB each.</span>
+          </button>
+          <figure class="image-preview" id="selected-preview" hidden>
+            <div class="preview-space">
+              <div class="preview-canvas" id="preview-canvas" hidden>
+                <img id="selected-image" alt="" draggable="false">
+              </div>
+            </div>
+            <figcaption id="selected-name"></figcaption>
+          </figure>
+          <ol class="frame-list" id="frames" aria-label="Frame order" hidden></ol>
+        </div>
+        <template id="frame-template"><li class="frame-row">
+          <button class="frame-select" type="button" data-action="select"><img alt="" draggable="false"></button>
+          <button class="frame-remove" type="button" data-action="remove"><span aria-hidden="true">×</span></button>
+          <span class="frame-grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5h8M8 12h8M8 19h8"/></svg></span>
+        </li></template>
+      </div>
+      <form class="settings" id="gif-form" aria-label="GIF settings" novalidate>
+        <fieldset class="shape-field compression-controls image-settings" id="settings">
+          <legend>GIF settings</legend>
+          <label for="duration">Frame duration (seconds)</label>
+          <input id="duration" type="number" min="0.05" max="10" step="0.01" value="0.5">
+          <label for="loop">Playback</label>
+          <select id="loop"><option value="0">Loop forever</option><option value="-1">Play once</option><option value="custom">Custom number of plays</option></select>
+          <div id="custom-plays" hidden><label for="plays">Total plays</label><input id="plays" type="number" min="2" max="65536" value="2"></div>
+          <label for="size-mode">Output size</label>
+          <select id="size-mode" aria-describedby="size-help output-size">
+            <option value="auto">Auto (up to 480 px wide)</option>
+            <option value="original">Original size (first image)</option>
+            <option value="custom">Custom width</option>
+          </select>
+          <div id="custom-width" hidden>
+            <label for="width">Width (px)</label>
+            <input id="width" type="number" min="1" max="65535" value="480" aria-describedby="size-help output-size">
+          </div>
+          <p class="resize-target" id="size-help">Shrinks the first image’s canvas to fit the limits. Keeps its size when possible.</p>
+          <p class="resize-target" id="output-size" aria-live="polite"></p>
+          <label for="fit">Image fit</label>
+          <select id="fit"><option value="contain">Contain (fit entire image)</option><option value="cover">Cover (crop to fill)</option></select>
+          <div id="background-setting">
+            <label for="background">Background</label>
+            <select id="background"><option value="transparent">Transparent</option><option value="white">White</option><option value="black">Black</option></select>
+          </div>
+          <button class="reset image-reset" id="reset-settings" type="button">Reset settings</button>
+        </fieldset>
+        <div class="settings-bottom">
+          <button class="button primary crop-button" id="create" type="submit">Create GIF</button>
+          <progress id="progress" aria-label="Image processing progress" hidden></progress>
+          <p class="processing-status" id="status" role="status">Add at least 2 images to begin.</p>
+          <button class="button" id="cancel" type="button" hidden>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="workspace result-section" aria-labelledby="result-title">
+    <div class="workspace-top"><div class="workspace-title"><h2 id="result-title">Animated GIF</h2></div></div>
+    <div class="result-empty" id="result-empty"><span class="result-placeholder"><svg aria-hidden="true"><use href="#i-image"/></svg></span><div><h3>No GIF yet</h3><p>Select Create GIF to preview your animation.</p></div></div>
+    <div class="result-filled" id="result-filled" hidden>
+      <div class="result-image"><img id="result" alt="Animated GIF made from your images"></div>
+      <div class="result-details"><h3>Your GIF is ready</h3><p id="result-info"></p><a id="download" class="button primary" download="images.gif"><svg aria-hidden="true"><use href="#i-download"/></svg> Download GIF</a><p class="result-helper">Too large after combining? <a class="related-tool" href="/compress-gif/">Compress your GIF</a>.</p></div>
+    </div>
+  </section>
+  <section id="how-it-works" class="how-section">
+    <div class="how-intro"><h2>How to convert images to a GIF</h2></div>
+    <ol class="steps">
+      <li><span>01</span><div><h3>Add your images</h3><p>Choose or drop 2–20 JPG, PNG, WebP, or single-frame GIF files. Numbered filenames sort in order, so image2 comes before image10.</p></div></li>
+      <li><span>02</span><div><h3>Arrange the frames</h3><p>Drag thumbnails or use the arrow buttons to change the order. Select a frame to check how it fits, then set the frame duration and playback.</p></div></li>
+      <li><span>03</span><div><h3>Create and download</h3><p>Select Create GIF and watch the full sequence. Check the dimensions and file size in the result panel, then download the GIF.</p></div></li>
+    </ol>
+  </section>
+  <section class="how-section crop-guide" aria-labelledby="uses-title">
+    <div class="how-intro"><h2 id="uses-title">When to make a GIF from images</h2></div>
+    <div class="crop-tips">
+      <div>
+        <h3>Show multiple product angles</h3>
+        <p>Start with the easiest angle to recognize, then show the side, back, or a detail that matters. Keep the product at a similar size and position in each photo so it stays steady as the frames change. Try 0.5–1 second per frame for a short product carousel.</p>
+      </div>
+      <div>
+        <h3>Walk through a change with screenshots</h3>
+        <p>Capture one action per frame and keep the same browser or app area visible. Put the steps in the order someone would follow them. Try 2–5 seconds per frame when the viewer needs time to read a label or find a button. Play once if you want the demo to end on the finished state.</p>
+      </div>
+      <div>
+        <h3>Sequence reactions for a meme</h3>
+        <p>Put the setup first and the reaction last. Try 0.1–0.3 seconds for quick cuts, or start at 0.5 seconds if the expression takes time to register. Watch the last frame roll back to the first to see whether the jump helps the joke.</p>
+      </div>
+      <div>
+        <h3>Choose between images and a video clip</h3>
+        <p>Image to GIF uses one still image per frame, while video to GIF takes frames from a video clip.</p>
+      </div>
+    </div>
+  </section>
+  <section class="how-section crop-guide" aria-labelledby="prepare-title">
+    <div class="how-intro"><h2 id="prepare-title">Prepare the images before combining them</h2></div>
+    <div class="crop-tips">
+      <div>
+        <h3>Number files when the sequence matters</h3>
+        <p>Name a set step-01, step-02, and step-03 before importing it. For photos with unrelated names, put them in order using the thumbnails after importing. Check which image ended up first, especially after dragging, because that image also sets the canvas proportions.</p>
+      </div>
+      <div>
+        <h3>Keep the subject at a consistent scale</h3>
+        <p>If one photo shows the whole product and the next is an extreme close-up, the cut can feel abrupt. For a steady turntable effect, crop the source photos to similar margins around the product. For a before-and-after comparison, line up a common detail in both images so viewers can see what changed.</p>
+      </div>
+      <div>
+        <h3>Use PNG or WebP for cutouts with clear edges</h3>
+        <p>Choose a source with real transparency when the subject should sit directly on the destination background. A white square behind a subject in a JPG stays white in the GIF. The Transparent setting controls the padding and preserves transparent areas in the source. Preview on a matching solid color if the destination background is known.</p>
+      </div>
+    </div>
+  </section>
+  <section class="how-section crop-guide" aria-labelledby="canvas-title">
+    <div class="how-intro"><h2 id="canvas-title">Set the GIF size and fit</h2></div>
+    <div class="crop-tips">
+      <div>
+        <h3>Put the image with the right aspect ratio first</h3>
+        <p>Every frame in the GIF shares one canvas. The first image in the list sets its shape. Move a square image to the first position for a square GIF, or start with a landscape image for a wider result. Selecting another thumbnail lets you inspect that frame within the same canvas.</p>
+      </div>
+      <div>
+        <h3>Choose Auto, Original size, or Custom width</h3>
+        <p>Auto starts with the first image and caps the width at 480 px. A 320 × 240 image can stay at that size. A 600 × 1200 portrait becomes 480 × 960 if it fits the pixel limits. Choose Original size to use the first image’s exact dimensions, or set a custom width when the GIF needs to fit a specific space. Height follows the first image’s ratio.</p>
+      </div>
+      <div>
+        <h3>Compare the whole image with a closer crop</h3>
+        <p>Contain keeps the whole image visible and fills unused space with transparent, white, or black padding. Cover fills the canvas by cropping evenly from the center. Select your widest and tallest frames in the editor to check whether captions, faces, or products stay in view.</p>
+      </div>
+    </div>
+  </section>
+  <section class="how-section crop-guide" aria-labelledby="timing-title">
+    <div class="how-intro"><h2 id="timing-title">Choose the frame duration and loop</h2></div>
+    <div class="crop-tips">
+      <div>
+        <h3>Work out how long one pass will take</h3>
+        <p>The frame duration applies to every image. Six frames at 0.5 seconds each make a three-second sequence. Try 0.05–0.2 seconds when adjacent images show small changes in motion. For a series of separate photos, increase the duration until each subject is easy to recognize before the cut.</p>
+      </div>
+      <div>
+        <h3>Choose where the animation ends</h3>
+        <p>Loop forever suits a repeating product view or reaction. Play once suits a sequence with a clear ending. Choose a custom number of plays if viewers should get another look before it stops. For a smooth loop, compare the subject’s position and the background in the first and last frames.</p>
+      </div>
+    </div>
+  </section>
+  <section class="how-section crop-guide" aria-labelledby="check-title">
+    <div class="how-intro"><h2 id="check-title">Check the GIF before sharing</h2></div>
+    <div class="crop-tips">
+      <div>
+        <h3>Check text and transparency at the final size</h3>
+        <p>Watch the result at the size it will be shown. If text is hard to read, try a wider output or crop the source screenshots around the relevant area before adding them. GIF transparency is binary, so soft shadows and feathered edges may look sharper. Use a solid background if that makes the edges easier to read.</p>
+      </div>
+      <div>
+        <h3>Reduce file size by changing the width or frame count</h3>
+        <p>Check the file size in the result panel. Reducing the width from 480 to 360 px leaves about 56% as many pixels per frame at the same aspect ratio. If the GIF is still too large, remove frames that repeat the same view or compress the exported GIF. <a class="related-tool" href="/compress-gif/">Compress GIF</a>.</p>
+      </div>
+      <div>
+        <h3>Watch for banding in photos</h3>
+        <p>A GIF frame can use up to 256 colors. A photo with a smooth sky, shadow, or gradient can show visible bands after conversion. Watch the finished GIF to see how those areas change between frames. A sequence with a simpler background can make the subject easier to see and the transitions less distracting.</p>
+      </div>
+      <div>
+        <h3>Keep timing changes separate from size changes</h3>
+        <p>Frame duration and loop settings affect playback. If the animation reads well but the file is too large, keep those settings and try reducing the width first. Compare the new export at the intended display size before removing an image that viewers need to understand the sequence.</p>
+      </div>
+    </div>
+  </section>
+  <section id="questions" class="faq-section">
+    <div><h2>Frequently asked questions</h2></div>
+    <div class="faq-items">
+      <details><summary>Do I have to upload my images?</summary><p>No. Images are read and combined in your browser. Your files stay on your device.</p></details>
+      <details><summary>How many images can I add?</summary><p>Add 2–20 images. Each source file can be up to 20 MiB.</p></details>
+      <details><summary>Can the GIF have a transparent background?</summary><p>Yes. Choose Contain and Transparent to keep the padding clear. GIF pixels are fully transparent or fully opaque.</p></details>
+      <details><summary>How large will my GIF be?</summary><p>File size depends on the output dimensions, frame count, and image detail. Check the result panel for the exact size. If it is too large, try a smaller width or <a class="related-tool" href="/compress-gif/">compress the GIF</a>.</p></details>
+      <details><summary>Can I change the animation speed?</summary><p>Yes. Set the time each frame stays on screen, from 0.05 to 10 seconds. Shorter times play faster.</p></details>
+      <details><summary>Can I use it on my phone?</summary><p>In a current mobile browser, choose images from your device and use the thumbnail handles or arrow buttons to reorder them. Some phones save camera photos as HEIC. Export them as JPG or PNG before adding them. If processing is slow, try fewer images or a smaller width.</p></details>
+    </div>
+  </section>
+  <section class="support-section" aria-labelledby="limits-title">
+    <h2 id="limits-title">Supported files and processing limits</h2>
+    <p>Use 2–20 JPG, PNG, WebP, or single-frame GIF images. The limit is 20 MiB per file and 4,194,304 pixels per image or output frame. The source images and the output frames each have a combined limit of 60,000,000 pixels. Processing stops after 60 seconds. Try fewer images, a smaller output width, or smaller source files if the editor reports a limit.</p>
+  </section>
+  <section class="support-section" aria-labelledby="related-title">
+    <h2 id="related-title">Related GIF tools</h2>
+    <p><a class="related-tool" href="/compress-gif/">Compress GIF</a> if the combined file is too large. Use <a class="related-tool" href="/resize-gif/">Resize GIF</a> to change its dimensions or <a class="related-tool" href="/">GIF Cropper</a> to trim the edges.</p>
+  </section>
+</main>
+<footer><a class="brand footer-brand" href="/"><svg><use href="#i-crop"/></svg> GIF Crop Lab</a><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a><a href="mailto:ciel@gifcroplab.com">Contact</a></footer>
+<script type="module" src="/src/image-to-gif-page.js"></script>
+<script type="module" src="/src/tool-navigation.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+.image-to-gif-page .image-input { display: flex; flex-direction: column; padding-bottom: 16px; }
+.image-input .file-bar { flex-shrink: 0; }
+.image-to-gif-page .image-drop {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+.image-drop .drop-upload { padding: 18px; }
+.image-drop #file-help { line-height: 1.45; }
+.image-actions { display: flex; gap: 4px; }
+.image-actions .button { min-height: 44px; padding: 0 8px; font-size: 12px; white-space: nowrap; }
+.image-actions .button[aria-label] { min-width: 44px; font-size: 16px; }
+.image-preview {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 12px 6px;
+  margin: 0;
+}
+.preview-space {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.preview-canvas {
+  width: min(100cqw, calc(100cqh * var(--preview-ratio)));
+  aspect-ratio: var(--preview-ratio);
+  overflow: hidden;
+  outline: 1px solid var(--border);
+}
+.preview-canvas[data-background="transparent"] {
+  background: repeating-conic-gradient(#e3e6eb 0 25%, white 0 50%) 0 0 / 14px 14px;
+}
+.preview-canvas[data-background="white"] { background: white; }
+.preview-canvas[data-background="black"] { background: black; }
+.preview-canvas img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.preview-canvas[data-fit="cover"] img { object-fit: cover; }
+.image-preview figcaption { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 12px; }
+.frame-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 12px 10px;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.frame-row { position: relative; flex: 0 0 92px; height: 70px; }
+.frame-select {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border: 2px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  cursor: grab;
+}
+.frame-select[aria-pressed="true"] { border-color: var(--primary); background: var(--selected-bg); }
+.frame-row.drag-target .frame-select { border-style: dashed; border-color: var(--primary); }
+.frame-select img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.frame-remove, .frame-grip {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.frame-remove { top: 2px; right: 2px; width: 27px; height: 27px; outline-offset: 0; }
+.frame-remove span, .frame-grip svg {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.frame-remove span { font-size: 17px; line-height: 1; opacity: 0; }
+.frame-remove:focus-visible span { opacity: 1; }
+@media (hover: hover) {
+  .frame-remove:hover span { opacity: 1; }
+}
+@media (hover: none) {
+  .frame-remove { width: 30px; height: 30px; pointer-events: none; }
+  .frame-select[aria-pressed="true"] + .frame-remove { pointer-events: auto; }
+  .frame-select[aria-pressed="true"] + .frame-remove span { opacity: 1; }
+}
+.frame-remove:hover span { background: var(--selected-bg); color: var(--primary-hover); }
+.frame-grip { display: none; bottom: 0; left: 0; width: 34px; height: 30px; align-items: end; justify-items: start; padding: 3px; touch-action: none; }
+.frame-grip svg { padding: 3px; pointer-events: none; }
+@media (any-pointer: coarse) { .frame-grip { display: grid; } }
+.image-settings { margin: 0; }
+.image-settings input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+}
+.image-settings .resize-target { margin-top: 6px; }
+.image-settings .resize-target:empty { display: none; }
+.image-settings .image-reset { justify-self: start; min-height: 44px; font-size: 12px; }
+.image-to-gif-page progress { display: block; width: 100%; margin-top: 10px; accent-color: var(--primary); }
+.image-to-gif-page #cancel { width: 100%; margin-top: 8px; }
