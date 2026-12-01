@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 dist = root / 'dist'
 origin = 'https://gifcroplab.com'
-pages = {'/': 'index.html', '/crop-gif-to-circle/': 'crop-gif-to-circle/index.html', '/resize-gif/': 'resize-gif/index.html', '/compress-gif/': 'compress-gif/index.html', '/whatsapp-sticker-maker/': 'whatsapp-sticker-maker/index.html', '/image-to-gif/': 'image-to-gif/index.html', '/privacy/': 'privacy/index.html', '/licenses/': 'licenses/index.html'}
+pages = {'/': 'index.html', '/gif-editor/': 'gif-editor/index.html', '/crop-gif-to-circle/': 'crop-gif-to-circle/index.html', '/resize-gif/': 'resize-gif/index.html', '/compress-gif/': 'compress-gif/index.html', '/whatsapp-sticker-maker/': 'whatsapp-sticker-maker/index.html', '/image-to-gif/': 'image-to-gif/index.html', '/privacy/': 'privacy/index.html', '/licenses/': 'licenses/index.html'}
 
 
 class Page(HTMLParser):
