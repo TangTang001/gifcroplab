@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
+import { editorTemplate } from './editor-template.js';
 export default defineConfig({
+  plugins: [editorTemplate()],
   worker: { format: 'es' },
   optimizeDeps: {
     include: ['gifuct-js', 'gifenc', 'mp4box'],
@@ -9,6 +11,7 @@ export default defineConfig({
   },
   build: { rollupOptions: { input: {
     home: fileURLToPath(new URL('./index.html', import.meta.url)),
+    gifEditor: fileURLToPath(new URL('./gif-editor/index.html', import.meta.url)),
     circle: fileURLToPath(new URL('./crop-gif-to-circle/index.html', import.meta.url)),
     resize: fileURLToPath(new URL('./resize-gif/index.html', import.meta.url)),
     compress: fileURLToPath(new URL('./compress-gif/index.html', import.meta.url)),

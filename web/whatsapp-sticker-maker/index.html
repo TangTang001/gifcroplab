@@ -76,7 +76,7 @@
 </defs></svg>
 <header class="site-header"><div class="header-inner">
   <a class="brand" href="/" aria-label="GIF Crop Lab home"><span class="brand-icon"><svg><use href="#i-crop"/></svg></span><span>GIF Crop <span class="brand-accent">Lab</span></span></a>
-  <nav class="tool-navigation" aria-label="Main navigation"><details class="gif-tools"><summary>GIF Tools</summary><div class="gif-tools-links"><a href="/">GIF Cropper</a><a href="/crop-gif-to-circle/">Circle GIF Cropper</a><a href="/resize-gif/">Resize GIF</a><a href="/compress-gif/">Compress GIF</a><a href="/whatsapp-sticker-maker/" aria-current="page">Sticker Maker</a><a href="/image-to-gif/">Image to GIF</a></div></details><a class="section-link" href="#how-it-works">How it works</a><a class="section-link" href="#questions">FAQ</a></nav>
+  <nav class="tool-navigation" aria-label="Main navigation"><!-- gif-cropper-link --><details class="gif-tools"><summary>GIF Tools</summary><div class="gif-tools-links"><!-- gif-editor-link --><a href="/crop-gif-to-circle/">Circle GIF Cropper</a><a href="/resize-gif/">Resize GIF</a><a href="/compress-gif/">Compress GIF</a><a href="/whatsapp-sticker-maker/" aria-current="page">Sticker Maker</a><a href="/image-to-gif/">Image to GIF</a></div></details><a class="section-link" href="#how-it-works">How it works</a><a class="section-link" href="#questions">FAQ</a></nav>
   <span class="local-note"><svg><use href="#i-lock"/></svg> Files stay on your device</span>
 </div></header>
 <main class="resize-page compress-page sticker-page">
@@ -86,7 +86,7 @@
     <p class="intro-description">Turn a GIF or short MP4 into an animated sticker. Trim the clip, position the square crop, and download a 512 × 512 WebP.</p>
   </section>
   <section class="workspace" id="editor" aria-label="WhatsApp sticker editor">
-    <div class="workspace-top"><div class="workspace-title"><span class="step-number">01</span><h2>Make a WhatsApp sticker in the browser</h2></div><input id="file" type="file" accept="image/gif,video/mp4,.gif,.mp4" hidden></div>
+    <div class="workspace-top"><div class="workspace-title"><span class="step-number">01</span><!-- editor-heading --></div><input id="file" type="file" accept="image/gif,video/mp4,.gif,.mp4" hidden></div>
     <p id="file-error" class="file-error" role="alert"></p>
     <div class="editor-grid">
       <div class="canvas-column">
@@ -266,6 +266,7 @@
       <details><summary>Can I use both the timeline and the time fields?</summary><p>Yes. Drag a handle to make a rough cut, then edit its time in seconds for a precise adjustment. Select Reset trim and crop to return to the default clip and centered square.</p></details>
     </div>
   </section>
+<section class="support-section" aria-labelledby="related-tools-title"><h2 id="related-tools-title">Related GIF tools</h2><p><a class="related-tool" href="/gif-editor/">GIF Editor</a> previews your GIF and helps you choose a tool.</p></section>
 </main>
 <footer><a class="brand footer-brand" href="/"><svg><use href="#i-crop"/></svg> GIF Crop Lab</a><span>Make animated stickers in your browser.</span><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a><a href="mailto:ciel@gifcroplab.com">Contact</a></footer>
 <script type="module" src="/src/sticker-page.js"></script>

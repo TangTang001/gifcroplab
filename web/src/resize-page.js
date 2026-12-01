@@ -1,4 +1,5 @@
 import { GifClient, readGIFFile } from './gif/client.js';
+import { receiveEditorGIF } from './gif/editor-transfer.js';
 import { GifError, normalizeError } from './gif/errors.js';
 import { inspectGIF } from './gif/inspect.js';
 import { scaleDimension, validateResize } from './gif/resize.js';
@@ -149,6 +150,7 @@ async function openGIF(name, read, isExample = false) {
     message('Ready to resize.');
     setBusy(false);
     (isExample ? percentage : width).focus({ preventScroll: true });
+    return true;
   } catch (error) {
     const text = isExample ? 'Could not open the example. Try again or choose a local GIF.' : normalizeError(error).message;
     $('file-error').textContent = text;
@@ -339,4 +341,8 @@ addEventListener('pagehide', event => {
   client.close();
   clearResult();
   if (sourceURL) URL.revokeObjectURL(sourceURL);
+});
+
+receiveEditorGIF(async file => {
+  if (await openGIF(file.name, () => readGIFFile(file))) form.requestSubmit(submit);
 });

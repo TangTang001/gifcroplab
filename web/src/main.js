@@ -1,4 +1,5 @@
 import { GifClient, readGIFFile } from './gif/client.js';
+import { receiveEditorGIF } from './gif/editor-transfer.js';
 import { inspectGIF } from './gif/inspect.js';
 import { GifError, normalizeError } from './gif/errors.js';
 import { imagePoint, move, resize, squareRect, dimensions } from './crop/geometry.js';
@@ -185,6 +186,7 @@ async function openGIF(name, readBytes, example) {
     const full = { x: 0, y: 0, width: meta.width, height: meta.height };
     update(square ? squareRect(full) : example?.rect ?? full); fitImage();
     if (example) $('crop').focus({ preventScroll: true });
+    return true;
   } catch (error) {
     if (id !== taskId) return;
     if (sourceURL) URL.revokeObjectURL(sourceURL);
@@ -295,6 +297,9 @@ addEventListener('pageshow', event => {
   } else { setState('empty'); message('Choose a local GIF to begin.'); }
 });
 setState('empty');
-if (circlePage && new URLSearchParams(location.search).get('example') === 'avatar-circle') {
+const receivingGIF = receiveEditorGIF(async file => {
+  if (await openGIF(file.name, () => readGIFFile(file))) $('crop').click();
+});
+if (!receivingGIF && circlePage && new URLSearchParams(location.search).get('example') === 'avatar-circle') {
   openExample('avatar-circle');
 }

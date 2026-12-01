@@ -2,7 +2,7 @@ import { LIMITS } from '../config.js';
 import { GifError } from './errors.js';
 
 // Minimal bounded container scanner; independent of decoder defaults.
-export function inspectGIF(buffer, limits = LIMITS) {
+export function inspectGIF(buffer, limits = LIMITS, onLoopCount) {
   limits = { ...LIMITS, ...limits };
   if (buffer.byteLength > limits.maxFileBytes) throw new GifError('RESOURCE_LIMIT', { limit: 'maxFileBytes', actual: buffer.byteLength, allowed: limits.maxFileBytes });
   const b = new Uint8Array(buffer);
@@ -19,14 +19,20 @@ export function inspectGIF(buffer, limits = LIMITS) {
   const frames = [];
   let gce = { delay: 0, disposal: 0, transparentIndex: null };
   let loop = null, trailer = false, plainText = false;
-  function subBlocks(capture = false) {
+  function subBlocks(capture = false, positions) {
     const data = [];
     while (true) {
       requireBytes(p, 1);
       const size = b[p++];
       if (!size) return data;
       requireBytes(p, size);
-      if (capture) for (let i = 0; i < size; i++) data.push(b[p + i]);
+      if (capture) {
+        // Only the application identifier and loop payload are needed.
+        for (let i = 0; i < size && data.length < 14; i++) {
+          data.push(b[p + i]);
+          positions?.push(p + i);
+        }
+      }
       p += size;
     }
   }
@@ -42,8 +48,12 @@ export function inspectGIF(buffer, limits = LIMITS) {
         gce = { delay: u16(p + 2) * 10, disposal: (b[p + 1] >> 2) & 7, transparentIndex: b[p + 1] & 1 ? b[p + 4] : null };
         p += 6;
       } else {
-        const data = subBlocks(label === 0xff);
-        if (label === 0xff && ['NETSCAPE2.0', 'ANIMEXTS1.0'].includes(String.fromCharCode(...data.slice(0, 11))) && data[11] === 1) loop = data[12] | (data[13] << 8);
+        const positions = onLoopCount && label === 0xff ? [] : undefined;
+        const data = subBlocks(label === 0xff, positions);
+        if (label === 0xff && ['NETSCAPE2.0', 'ANIMEXTS1.0'].includes(String.fromCharCode(...data.slice(0, 11))) && data[11] === 1) {
+          loop = data[12] | (data[13] << 8);
+          if (positions?.length === 14) onLoopCount(positions[12], positions[13]);
+        }
         if (label === 1) { plainText = true; gce = { delay: 0, disposal: 0, transparentIndex: null }; }
       }
     } else if (marker === 0x2c) {

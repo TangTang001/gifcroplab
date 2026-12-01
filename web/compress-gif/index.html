@@ -76,7 +76,7 @@
 </defs></svg>
 <header class="site-header"><div class="header-inner">
   <a class="brand" href="/" aria-label="GIF Crop Lab home"><span class="brand-icon"><svg><use href="#i-crop"/></svg></span><span>GIF Crop <span class="brand-accent">Lab</span></span></a>
-  <nav class="tool-navigation" aria-label="Main navigation"><details class="gif-tools"><summary>GIF Tools</summary><div class="gif-tools-links"><a href="/">GIF Cropper</a><a href="/crop-gif-to-circle/">Circle GIF Cropper</a><a href="/resize-gif/">Resize GIF</a><a href="/compress-gif/" aria-current="page">Compress GIF</a><a href="/whatsapp-sticker-maker/">Sticker Maker</a><a href="/image-to-gif/">Image to GIF</a></div></details><a class="section-link" href="#how-it-works">How it works</a><a class="section-link" href="#questions">FAQ</a></nav>
+  <nav class="tool-navigation" aria-label="Main navigation"><!-- gif-cropper-link --><details class="gif-tools"><summary>GIF Tools</summary><div class="gif-tools-links"><!-- gif-editor-link --><a href="/crop-gif-to-circle/">Circle GIF Cropper</a><a href="/resize-gif/">Resize GIF</a><a href="/compress-gif/" aria-current="page">Compress GIF</a><a href="/whatsapp-sticker-maker/">Sticker Maker</a><a href="/image-to-gif/">Image to GIF</a></div></details><a class="section-link" href="#how-it-works">How it works</a><a class="section-link" href="#questions">FAQ</a></nav>
   <span class="local-note"><svg><use href="#i-lock"/></svg> Files stay on your device</span>
 </div></header>
 <main class="resize-page compress-page">
@@ -86,7 +86,7 @@
     <p class="intro-description">Make an animated GIF smaller by reducing its colors, dimensions, or frame count. Compare the result before downloading.</p>
   </section>
   <section class="workspace" id="editor" aria-label="GIF compression editor">
-    <div class="workspace-top"><div class="workspace-title"><span class="step-number">01</span><h2>GIF editor</h2></div><input id="file" type="file" accept="image/gif,.gif" hidden></div>
+    <div class="workspace-top"><div class="workspace-title"><span class="step-number">01</span><!-- editor-heading --></div><input id="file" type="file" accept="image/gif,.gif" hidden></div>
     <p id="file-error" class="file-error" role="alert"></p>
     <div class="editor-grid">
       <div class="canvas-column">
@@ -106,14 +106,31 @@
         <div class="settings-heading"><h3>Compression settings</h3><p>Choose which details to keep.</p></div>
         <fieldset class="shape-field compression-controls" id="compress-controls" disabled>
           <legend>Compression options</legend>
-          <label for="scale">Dimensions</label>
-          <select id="scale" name="scale"><option value="100">Original size</option><option value="75">75% of original</option><option value="50">50% of original</option></select>
-          <label for="colors">Colors</label>
-          <select id="colors" name="colors"><option value="0">Original colors</option><option value="128">Up to 128 colors</option><option value="64">Up to 64 colors</option><option value="32">Up to 32 colors</option></select>
-          <label for="step">Frames</label>
-          <select id="step" name="step"><option value="1">Keep all frames</option><option value="2">Keep every 2nd frame</option><option value="3">Keep every 3rd frame</option></select>
+          <div class="compression-target-panel">
+            <label for="compression-mode">Compression mode</label>
+            <select id="compression-mode" name="compressionMode">
+              <option value="manual">Manual settings</option>
+              <option value="target">Custom target size</option>
+              <option value="discord">Discord 20 MB</option>
+              <option value="slack">Slack emoji 128 KB</option>
+              <option value="whatsapp">WhatsApp 500 KB</option>
+            </select>
+            <div class="compression-target-input" id="custom-target-controls" hidden>
+              <input id="target-size" name="targetSize" aria-label="Target size" type="number" min="0" step="any" inputmode="decimal" aria-describedby="target-size-help" disabled>
+              <select name="targetUnit" aria-label="Target size unit" disabled><option value="1000">KB</option><option value="1000000">MB</option></select>
+            </div>
+            <p class="resize-target" id="target-size-help" hidden></p>
+          </div>
+          <fieldset class="compression-manual-settings" id="manual-compress-settings" aria-label="Manual compression settings">
+            <label for="scale">Dimensions</label>
+            <select id="scale" name="scale"><option value="100">Original size</option><option value="75">75% of original</option><option value="50">50% of original</option><option value="40">40% of original</option></select>
+            <label for="colors">Colors</label>
+            <select id="colors" name="colors"><option value="0">Original colors</option><option value="128">Up to 128 colors</option><option value="64">Up to 64 colors</option><option value="32">Up to 32 colors</option></select>
+            <label for="step">Frames</label>
+            <select id="step" name="step"><option value="1">Keep all frames</option><option value="2">Keep every 2nd frame</option><option value="3">Keep every 3rd frame</option></select>
+            <p class="resize-target" id="compress-target" aria-live="polite"></p>
+          </fieldset>
           <button class="reset" id="reset-settings" type="button"><svg aria-hidden="true"><use href="#i-reset"/></svg> Reset compression settings</button>
-          <p class="resize-target" id="compress-target" aria-live="polite"></p>
         </fieldset>
         <div class="settings-bottom">
           <button class="button primary crop-button" id="compress-submit" type="submit" disabled><span>Compress GIF</span><svg class="end-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -130,6 +147,11 @@
       <div class="result-image"><img id="result" alt="Compressed animated GIF"></div>
       <div class="result-details"><h3>Your GIF is ready</h3><p id="result-info"></p><p id="result-savings" aria-live="polite"></p><p id="result-note" class="result-helper"></p><a id="download" class="button primary" download><svg aria-hidden="true"><use href="#i-download"/></svg> Download GIF</a></div>
     </div>
+    <section class="compression-attempts" id="target-report" aria-labelledby="attempts-title" hidden>
+      <h3 id="attempts-title">Compression attempts</h3>
+      <p id="target-outcome" role="status"></p>
+      <ol id="attempts-list"></ol>
+    </section>
   </section>
   <section id="how-it-works" class="how-section">
     <div class="how-intro"><h2>How to compress a GIF</h2></div>
@@ -210,8 +232,8 @@
     <div class="how-intro"><h2 id="compression-target">Work toward a file-size limit</h2></div>
     <div class="crop-tips">
       <div>
-        <h3>Change one setting at a time</h3>
-        <p>Run the original settings first to see what basic optimization can save. If the result is still too large, choose the setting that matters least for where the GIF will be used. A small preview usually tolerates smaller dimensions. A logo loop may tolerate fewer colors. A slow animation may tolerate fewer frames. Change one option, compare the result, and add another change only if you need more savings.</p>
+        <h3>Enter a target size</h3>
+        <p>Choose Custom target size, enter a size in KB or MB, and select Compress GIF. The tool tries smaller dimensions, then reduces colors or frames as needed. Each attempt starts from your original GIF. The result shows which settings worked or the smallest file the tool could make within eight attempts and 60 seconds.</p>
         <p>Each attempt starts with the original GIF. You can return to a higher color limit or restore frames without reopening the file. The result panel shows the actual before and after sizes. For a strict upload limit, leave a little room below the stated threshold and check the downloaded file itself before sending it.</p>
       </div>
       <div>
@@ -220,12 +242,12 @@
       </div>
       <div>
         <h3>Discord and Slack have different limits</h3>
-        <p>Discord documents a 20 MB attachment limit for accounts without Nitro. Paid tiers allow larger files. Check the attachment limit shown for your account, especially if the same GIF is being sent by different people. Discord avatar and emoji rules are separate from chat attachments. <a class="related-tool" href="https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ">Discord attachment limits</a>.</p>
-        <p>For custom Slack emoji, start with a square image and aim below 128 KB. Animated GIFs can contain up to 50 frames. If the subject is wide, crop to square first. If it already fits a square, reduce dimensions and check the preview at emoji size. Lower the frame count if you still need to meet the frame limit. <a class="related-tool" href="https://slack.com/help/articles/206870177-Add-custom-emoji-and-aliases-to-your-workspace">Slack custom emoji guidelines</a>.</p>
+        <p>Choose <strong>Discord 20 MB</strong> for a GIF attachment. Check the upload limit shown for your account. Discord avatars and emoji have separate rules. <a class="related-tool" href="https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ">Discord attachment limits</a>.</p>
+        <p>Choose <strong>Slack emoji 128 KB</strong> to apply a 128 KB target and a 50-frame cap together. Start with a square GIF and check the result at emoji size. <a class="related-tool" href="https://slack.com/help/articles/206870177-Add-custom-emoji-and-aliases-to-your-workspace">Slack custom emoji guidelines</a>.</p>
       </div>
       <div>
         <h3>When animated WebP is an option</h3>
-        <p>If the destination accepts animated WebP, compare a converted file at the same dimensions and similar visual quality. Google reports 64% savings for lossy animated WebP and 19% for lossless animated WebP in its GIF comparison. Results vary by source and encoder settings. For WhatsApp, use the <a class="related-tool" href="/whatsapp-sticker-maker/">WhatsApp Sticker Maker</a> to trim a GIF or MP4 and export an animated WebP up to 500 KB. <a class="related-tool" href="https://developers.google.com/speed/webp/faq#why_should_i_use_animated_webp">Google animated WebP comparison</a>.</p>
+        <p>Choose <strong>WhatsApp 500 KB</strong> to target that size and keep the output as a GIF. For an animated WhatsApp sticker, use the <a class="related-tool" href="/whatsapp-sticker-maker/">WhatsApp Sticker Maker</a> to export a WebP up to 500 KB.</p>
       </div>
     </div>
   </section>
@@ -238,7 +260,7 @@
       <details><summary>What if I need an exact size?</summary><p>Use <a class="related-tool" href="/resize-gif/">Resize GIF</a> to set a specific width or height.</p></details>
       <details><summary>Does my GIF leave my device?</summary><p>Your browser compresses the GIF locally. Your file stays on your device.</p></details>
       <details><summary>Which setting should I change first?</summary><p>Start with default optimization, then reduce dimensions if the destination can display a smaller image. Keep the dimensions and try fewer colors if you need a fixed canvas.</p></details>
-      <details><summary>Can I compress to exactly 128 KB or 1 MB?</summary><p>Choose settings, then compare the actual output size with your target. If it is still too large, adjust one setting and try again.</p></details>
+      <details><summary>Can I compress to exactly 128 KB or 1 MB?</summary><p>Enter 128 KB or 1 MB as a target. The tool stops at the first result at or below that size. If none of its attempts meet the target, it shows the smallest result it found and the settings used.</p></details>
       <details><summary>Can I use all three compression options together?</summary><p>Yes. Dimensions, colors, and frame reduction can be applied in the same export. Preview the combined result before downloading.</p></details>
     </div>
   </section>
@@ -246,7 +268,7 @@
     <h2 id="limits-title">Supported files and sizes</h2>
     <p>Choose a GIF up to 20 MiB and 500 frames. Both the original and the compressed GIF must fit within 4,194,304 pixels per canvas and 60,000,000 pixels across all frames. If the output exceeds these limits, choose a smaller size.</p>
   </section>
-<section class="support-section" aria-labelledby="related-tools-title"><h2 id="related-tools-title">Related GIF tools</h2><p><a class="related-tool" href="/image-to-gif/">Image to GIF</a> combines 2&ndash;20 photos or still images into one animated GIF.</p></section>
+<section class="support-section" aria-labelledby="related-tools-title"><h2 id="related-tools-title">Related GIF tools</h2><p><a class="related-tool" href="/image-to-gif/">Image to GIF</a> combines 2&ndash;20 photos or still images into one animated GIF.</p><p><a class="related-tool" href="/gif-editor/">GIF Editor</a> previews your GIF and helps you choose a tool.</p></section>
 </main>
 <footer><a class="brand footer-brand" href="/"><svg><use href="#i-crop"/></svg> GIF Crop Lab</a><span>Compress animated GIFs in your browser.</span><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a><a href="mailto:ciel@gifcroplab.com">Contact</a></footer>
 <script type="module" src="/src/compress-page.js"></script>

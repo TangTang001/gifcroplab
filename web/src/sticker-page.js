@@ -1,4 +1,5 @@
 import { MAX_CLIP_MS, MIN_CLIP_MS, MAX_FILE_BYTES, STICKER_SIZE, squareCrop } from './sticker/settings.js';
+import { receiveEditorGIF } from './gif/editor-transfer.js';
 
 const $ = id => document.getElementById(id);
 const form = $('sticker-form');
@@ -236,6 +237,7 @@ async function openFile(selected, example = false) {
     loadSourcePreview(selected, kind, meta);
     resetSettings();
     startInput.focus({ preventScroll: true });
+    return true;
   } catch (error) {
     $('file-error').textContent = error.message;
     message(source ? 'Your previous file is still selected.' : 'Choose a local GIF or MP4 to begin.');
@@ -280,6 +282,9 @@ form.addEventListener('submit', async event => {
 
 $('choose').onclick = $('replace-file').onclick = () => file.click();
 file.onchange = () => openFile(file.files[0]);
+receiveEditorGIF(async file => {
+  if (await openFile(file)) form.requestSubmit(submit);
+});
 sampleButton.addEventListener('click', () => {
   $('editor').scrollIntoView();
   openFile(undefined, true);
