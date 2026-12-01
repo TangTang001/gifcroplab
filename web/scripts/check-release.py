@@ -95,7 +95,10 @@ for ref in not_found.refs:
     if parsed.scheme and parsed.netloc != 'gifcroplab.com': continue
     assert parsed.path.startswith('/') and target(parsed.path).is_file(), ('404.html', ref)
 assert 'Sitemap: ' + origin + '/sitemap.xml' in (dist / 'robots.txt').read_text()
-for name, size in [('social.png', (1200, 630)), ('apple-touch-icon.png', (180, 180)), ('favicon.png', (32, 32))]:
+social_images = {'social.png', 'social-gif-editor.png', 'social-image-to-gif.png'}
+image_sizes = dict.fromkeys(social_images, (1200, 630))
+image_sizes.update({'apple-touch-icon.png': (180, 180), 'favicon.png': (32, 32)})
+for name, size in image_sizes.items():
     data = (dist / name).read_bytes()
     assert data[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', data[16:24]) == size
 
@@ -130,7 +133,7 @@ examples |= {
     'examples/sticker-reaction-cat-after.webp',
     'examples/sticker-reaction-cat-after.png',
 }
-expected = set(pages.values()) | {'404.html', 'robots.txt', 'sitemap.xml', '_headers', 'favicon.svg', 'favicon.png', 'apple-touch-icon.png', 'social.png'} | {'licenses/' + p.name for p in notices} | source_files | examples
+expected = set(pages.values()) | {'404.html', 'robots.txt', 'sitemap.xml', '_headers', 'favicon.svg', 'favicon.png', 'apple-touch-icon.png'} | social_images | {'licenses/' + p.name for p in notices} | source_files | examples
 assert {p for p in files if not p.startswith('assets/')} == expected
 webp_wasm, = [p for p in files if p.startswith('assets/webp-wasm-') and p.endswith('.wasm')]
 assert (dist / webp_wasm).read_bytes().startswith(b'\x00asm')

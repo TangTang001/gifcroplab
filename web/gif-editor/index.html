@@ -4,12 +4,22 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/src/styles.css">
 <link rel="stylesheet" href="/src/gif-editor.css">
-<title>GIF Editor — Edit, Crop, Resize and Compress GIFs Online | GIF Crop Lab</title>
+<title>Free GIF Editor Online — Crop, Resize &amp; Compress GIFs</title>
 <meta name="description" content="Preview a GIF and check its dimensions, frame count, duration, and file size. Crop, resize, compress, make a round avatar, or create a WhatsApp sticker.">
 <link rel="canonical" href="https://gifcroplab.com/gif-editor/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GIF Crop Lab">
+<meta property="og:title" content="Free GIF Editor Online — Crop, Resize &amp; Compress GIFs">
+<meta property="og:description" content="Preview an animated GIF, then crop, resize, or compress it in your browser.">
+<meta property="og:url" content="https://gifcroplab.com/gif-editor/"><meta property="og:image" content="https://gifcroplab.com/social-gif-editor.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GIF Crop Lab GIF Editor — preview, crop, resize, and compress GIFs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free GIF Editor Online — Crop, Resize &amp; Compress GIFs">
+<meta name="twitter:description" content="Preview an animated GIF, then crop, resize, or compress it in your browser.">
+<meta name="twitter:image" content="https://gifcroplab.com/social-gif-editor.png">
+<meta name="twitter:image:alt" content="GIF Crop Lab GIF Editor — preview, crop, resize, and compress GIFs">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,14 +93,15 @@
       </div>
       <div class="settings gif-editor-sidebar">
         <section class="gif-editor-actions" aria-labelledby="actions-title">
-          <h3 id="actions-title">Choose an edit</h3>
-          <p id="tool-note">Select a GIF first to run a tool with its default settings.</p>
+          <h3 id="actions-title">Choose a GIF tool</h3>
+          <p id="tool-note">Select a GIF first to run an editing tool with its default settings.</p>
           <ul class="gif-editor-tools" id="editor-tools">
-            <li><a href="/" aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-crop"/></svg></span><span><strong>Crop GIF</strong>Trim edges or crop square.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="/resize-gif/" aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-resize"/></svg></span><span><strong>Resize GIF</strong>Change width and height.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="/compress-gif/" aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-compress"/></svg></span><span><strong>Compress GIF</strong>Reduce the file size.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="/crop-gif-to-circle/" aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-avatar"/></svg></span><span><strong>Round avatar</strong>Crop with transparent corners.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="/whatsapp-sticker-maker/" aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-sticker"/></svg></span><span><strong>WhatsApp sticker</strong>Make an animated WebP.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="/" data-gif-transfer aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-crop"/></svg></span><span><strong>Crop GIF</strong>Trim edges or crop square.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="/resize-gif/" data-gif-transfer aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-resize"/></svg></span><span><strong>Resize GIF</strong>Change width and height.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="/compress-gif/" data-gif-transfer aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-compress"/></svg></span><span><strong>Compress GIF</strong>Reduce the file size.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="/crop-gif-to-circle/" data-gif-transfer aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-avatar"/></svg></span><span><strong>Round avatar</strong>Crop with transparent corners.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="/whatsapp-sticker-maker/" data-gif-transfer aria-describedby="tool-note"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-sticker"/></svg></span><span><strong>WhatsApp sticker</strong>Make an animated WebP.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="/image-to-gif/"><span class="gif-tool-icon"><svg aria-hidden="true"><use href="#i-image"/></svg></span><span><strong>Image to GIF</strong>Combine photos into a GIF.</span><svg class="gif-tool-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
           </ul>
         </section>
       </div>
@@ -155,11 +166,37 @@
       </div>
     </div>
   </section>
+  <section class="how-section crop-guide" aria-labelledby="edit-online-title">
+    <div class="how-intro"><h2 id="edit-online-title">How to edit a GIF online for free</h2></div>
+    <div class="crop-tips">
+      <div>
+        <h3>Edit a screen recording for a help article</h3>
+        <p>Open the GIF in this free GIF editor and watch the part where the cursor moves or a menu opens. If the recording has extra desktop space, crop around the controls the reader needs. Then resize the cropped GIF to the width of the article column. Check the smallest label at that width. If the text is hard to read, tighten the crop around the relevant controls before shrinking the whole image further.</p>
+      </div>
+      <div>
+        <h3>Prepare a reaction GIF for a size limit</h3>
+        <p>When the framing already works, check the dimensions and file size in the preview before making changes. Use the compressor and enter the maximum size if you know it. Compare the result at the size people will see it in chat, and watch the fastest part of the motion. If fine detail matters, start from the original and try reducing one setting at a time. Keep a copy of the original for a larger version later.</p>
+      </div>
+    </div>
+  </section>
+  <section class="how-section crop-guide" aria-labelledby="photos-workflow-title">
+    <div class="how-intro"><h2 id="photos-workflow-title">Make a GIF from photos, then edit it</h2></div>
+    <div class="crop-tips">
+      <div>
+        <h3>Build the animation from still images</h3>
+        <p>Start with <a class="related-tool" href="/image-to-gif/">Image to GIF</a> when you have separate photos, screenshots, or drawings. Add 2–20 images, put them in the order you want, and set a duration for all frames. For a series of screenshots, allow time to read the longest instruction. If the images have different proportions, preview the padding and check whether important details near the edges are visible before you export.</p>
+      </div>
+      <div>
+        <h3>Check the finished GIF before sharing it</h3>
+        <p>Download the animation, then open it here to check the resulting dimensions, frame count, and file size. Watch the transition from the last frame back to the first. If the loop jumps unexpectedly, go back to the image converter and adjust the order or timing. When the sequence is ready, crop away unused margins, resize to the width you need, or compress the file to fit the place you want to share it.</p>
+      </div>
+    </div>
+  </section>
   <section id="questions" class="faq-section">
     <div><h2>Frequently asked questions</h2></div>
     <div class="faq-items">
       <details><summary>Does my GIF leave my device?</summary><p>No. The preview and file checks run in your browser. Your GIF stays on your device.</p></details>
-      <details><summary>Do I need to select my GIF again?</summary><p>When you open a tool from the list in the same tab, it receives your GIF from temporary browser storage and runs the default settings. If your browser blocks the handoff, open the tool directly and select the file there.</p></details>
+      <details><summary>Do I need to select my GIF again?</summary><p>When you open an editing tool from the list in the same tab, it receives your GIF from temporary browser storage and runs the default settings. If your browser blocks the handoff, open the tool directly and select the file there.</p></details>
       <details><summary>What is the difference between cropping and resizing?</summary><p>Crop to remove part of the frame. Resize to scale the full frame to a different width or height.</p></details>
       <details><summary>Can I preview a still or transparent GIF?</summary><p>Yes. A single-frame GIF shows a duration of 0 seconds. Transparent areas remain transparent in the preview.</p></details>
       <details><summary>Why does the preview keep repeating?</summary><p>The preview repeats animated GIFs so you can watch the motion. Duration is the sum of the frame delays for one pass. The original file keeps its loop setting.</p></details>
@@ -174,6 +211,7 @@
       <li><a class="related-tool" href="/compress-gif/">GIF Compressor</a></li>
       <li><a class="related-tool" href="/crop-gif-to-circle/">Circle GIF Cropper</a></li>
       <li><a class="related-tool" href="/whatsapp-sticker-maker/">WhatsApp Sticker Maker</a></li>
+      <li><a class="related-tool" href="/image-to-gif/">Image to GIF</a></li>
     </ul>
   </section>
 </main>

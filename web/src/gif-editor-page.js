@@ -31,7 +31,7 @@ function stopInspection() {
 
 function clearPreview() {
   selectedFile = undefined;
-  toolNote.textContent = 'Select a GIF first to run a tool with its default settings.';
+  toolNote.textContent = 'Select a GIF first to run an editing tool with its default settings.';
   byId('filename').textContent = 'No GIF selected';
   showSelection(false);
   image.removeAttribute('src');
@@ -90,7 +90,7 @@ function openGIF(file) {
       byId('filename').textContent = file.name;
       showSelection(true);
       selectedFile = file;
-      toolNote.textContent = 'Choose a tool to open this GIF and run the default settings.';
+      toolNote.textContent = 'Choose an editing tool to open this GIF with its default settings.';
       status.textContent = 'GIF preview ready.';
     };
     worker.postMessage(file);
@@ -127,7 +127,7 @@ stage.addEventListener('drop', event => {
   openGIF(event.dataTransfer.files[0]);
 });
 
-for (const link of byId('editor-tools').querySelectorAll('a')) {
+for (const link of byId('editor-tools').querySelectorAll('[data-gif-transfer]')) {
   link.addEventListener('click', async event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (timer !== undefined) {
