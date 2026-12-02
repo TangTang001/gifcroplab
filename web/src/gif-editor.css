@@ -41,7 +41,7 @@
 .gif-editor-actions p{margin:0 0 10px;color:var(--muted);font-size:12px}
 .gif-editor-tools,.gif-editor-related{margin:0;padding:0;list-style:none}
 .gif-editor-tools{
-  max-block-size:21rem;
+  max-block-size:23rem;
   overflow-y:auto;
   scroll-padding-block:4px;
   padding:4px;
