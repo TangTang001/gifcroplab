@@ -12,6 +12,11 @@ root = Path(__file__).resolve().parents[1]
 dist = root / 'dist'
 origin = 'https://gifcroplab.com'
 pages = {'/': 'index.html', '/gif-editor/': 'gif-editor/index.html', '/crop-gif-to-circle/': 'crop-gif-to-circle/index.html', '/resize-gif/': 'resize-gif/index.html', '/compress-gif/': 'compress-gif/index.html', '/whatsapp-sticker-maker/': 'whatsapp-sticker-maker/index.html', '/image-to-gif/': 'image-to-gif/index.html', '/privacy/': 'privacy/index.html', '/licenses/': 'licenses/index.html'}
+cards = json.loads((root / 'scripts/social-cards.json').read_text(encoding='utf-8'))
+card_images = {card['path']: card['output'] for card in cards}
+social_images = set(card_images.values())
+assert set(card_images) == pages.keys() - {'/licenses/'}
+assert len(cards) == len(card_images) == len(social_images)
 
 
 class Page(HTMLParser):
@@ -20,6 +25,8 @@ class Page(HTMLParser):
         self.canonical, self.h1, self.description = [], 0, []
         self.refs = []
         self.noindex = False
+        self.social = {}
+        self.icons = []
 
         self.structured_data = []
         self.json_ld = None
@@ -30,8 +37,14 @@ class Page(HTMLParser):
             self.json_ld = []
         if tag == 'h1': self.h1 += 1
         if tag == 'link' and a.get('rel') == 'canonical': self.canonical.append(a.get('href'))
+        if tag == 'link' and a.get('rel') == 'icon' and a.get('sizes') == '512x512':
+            self.icons.append(a.get('href'))
         if tag == 'meta' and a.get('name') == 'description': self.description.append(a.get('content'))
         if tag == 'meta' and a.get('name') == 'robots': self.noindex |= 'noindex' in a.get('content', '')
+        if tag == 'meta':
+            key = a.get('property') or a.get('name') or ''
+            if key.startswith(('og:', 'twitter:')):
+                self.social.setdefault(key, []).append(a.get('content'))
         for key in ('href', 'src', 'srcset'):
             if a.get(key): self.refs.append(a[key])
 
@@ -56,6 +69,16 @@ for url, name in pages.items():
     assert page.canonical == [origin + url], (name, page.canonical)
     assert page.h1 == 1 and len(page.description) == 1 and page.description[0], name
     assert page.noindex == (url == '/licenses/'), name
+    assert page.icons == ['/logo-512.png'], name
+    if url in card_images:
+        image = origin + '/' + card_images[url]
+        for key, value in {
+            'og:url': origin + url, 'og:image': image, 'og:image:width': '1200',
+            'og:image:height': '630', 'twitter:card': 'summary_large_image', 'twitter:image': image,
+        }.items():
+            assert page.social.get(key) == [value], (name, key, page.social.get(key))
+        for key in ('og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'):
+            assert len(page.social.get(key, [])) == 1 and page.social[key][0], (name, key)
     if url in {'/', '/compress-gif/'}:
         assert '/whatsapp-sticker-maker/' in page.refs, name
     if url in {'/', '/crop-gif-to-circle/', '/resize-gif/', '/compress-gif/', '/whatsapp-sticker-maker/'}:
@@ -95,9 +118,9 @@ for ref in not_found.refs:
     if parsed.scheme and parsed.netloc != 'gifcroplab.com': continue
     assert parsed.path.startswith('/') and target(parsed.path).is_file(), ('404.html', ref)
 assert 'Sitemap: ' + origin + '/sitemap.xml' in (dist / 'robots.txt').read_text()
-social_images = {'social.png', 'social-gif-editor.png', 'social-image-to-gif.png'}
 image_sizes = dict.fromkeys(social_images, (1200, 630))
-image_sizes.update({'apple-touch-icon.png': (180, 180), 'favicon.png': (32, 32)})
+image_sizes.update({'apple-touch-icon.png': (180, 180), 'favicon.png': (32, 32),
+                    'logo-512.png': (512, 512), 'logo-512-dark.png': (512, 512)})
 for name, size in image_sizes.items():
     data = (dist / name).read_bytes()
     assert data[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', data[16:24]) == size
@@ -133,7 +156,7 @@ examples |= {
     'examples/sticker-reaction-cat-after.webp',
     'examples/sticker-reaction-cat-after.png',
 }
-expected = set(pages.values()) | {'404.html', 'robots.txt', 'sitemap.xml', '_headers', 'favicon.svg', 'favicon.png', 'apple-touch-icon.png'} | social_images | {'licenses/' + p.name for p in notices} | source_files | examples
+expected = set(pages.values()) | {'404.html', 'robots.txt', 'sitemap.xml', '_headers', 'favicon.svg'} | set(image_sizes) | {'licenses/' + p.name for p in notices} | source_files | examples
 assert {p for p in files if not p.startswith('assets/')} == expected
 webp_wasm, = [p for p in files if p.startswith('assets/webp-wasm-') and p.endswith('.wasm')]
 assert (dist / webp_wasm).read_bytes().startswith(b'\x00asm')

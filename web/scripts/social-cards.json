@@ -1,0 +1,60 @@
+[
+  {
+    "path": "/",
+    "output": "social.png",
+    "title": "GIF Cropper",
+    "subtitle": "Crop an animated GIF to a rectangle or square.",
+    "preview": "examples/gif-freeform-after.png"
+  },
+  {
+    "path": "/gif-editor/",
+    "output": "social-gif-editor.png",
+    "title": "GIF Editor",
+    "subtitle": "Preview, crop, resize, and compress GIFs.",
+    "preview": "examples/gif-crop-before.png"
+  },
+  {
+    "path": "/crop-gif-to-circle/",
+    "output": "social-crop-gif-to-circle.png",
+    "title": "Crop GIF to Circle",
+    "subtitle": "Make a round avatar with transparent corners.",
+    "preview": "examples/avatar-robot-circle.png"
+  },
+  {
+    "path": "/resize-gif/",
+    "output": "social-resize-gif.png",
+    "title": "Resize GIF",
+    "subtitle": "Set the width and height or scale by percentage.",
+    "preview": "examples/gif-resize-sailboat-after.png"
+  },
+  {
+    "path": "/compress-gif/",
+    "output": "social-compress-gif.png",
+    "title": "Compress GIF",
+    "subtitle": "Reduce GIF file size or enter a size target.",
+    "preview": "examples/gif-compress-aurora-after.png"
+  },
+  {
+    "path": "/whatsapp-sticker-maker/",
+    "output": "social-whatsapp-sticker-maker.png",
+    "title": "WhatsApp Sticker Maker",
+    "subtitle": "Turn a GIF or video into an animated WebP sticker.",
+    "preview": "examples/sticker-reaction-cat-after.png"
+  },
+  {
+    "path": "/image-to-gif/",
+    "output": "social-image-to-gif.png",
+    "title": "Image to GIF",
+    "subtitle": "Combine photos and screenshots into an animated GIF.",
+    "capture": "#preview-canvas",
+    "inputs": ["examples/avatar-cat-before.png", "examples/avatar-robot-before.png"]
+  },
+  {
+    "path": "/privacy/",
+    "output": "social-privacy.png",
+    "title": "Privacy",
+    "subtitle": "Read how GIF Crop Lab handles files and site data.",
+    "capture": "main",
+    "cropHeight": 380
+  }
+]
