@@ -4,12 +4,12 @@ import { inspectGIF } from './inspect.js';
 export const MAX_IMAGES = 20;
 
 export function fileSizeError(file) {
-  return `“${file.name}” is ${(file.size / 1024 ** 2).toFixed(2)} MiB. The limit is ${MAX_INPUT_MIB} MiB per file. Choose a smaller image.`;
+  return `“${file.name}” exceeds the file size limit of ${MAX_INPUT_MIB} MiB per file. Choose a smaller image.`;
 }
 
 export function canvasError(width, height, advice) {
   if (width && height && width * height <= LIMITS.maxCanvasPixels) return '';
-  return `The ${width} × ${height} canvas exceeds the 4,194,304-pixel limit. ${advice}`;
+  return `The ${width} × ${height} canvas exceeds the ${LIMITS.maxCanvasPixels.toLocaleString('en-US')}-pixel limit. ${advice}`;
 }
 
 function imageHeader(buffer) {
@@ -79,9 +79,9 @@ export async function inspectImage(file) {
     return type;
   } catch (error) {
     const gifLimit = {
-      maxCanvasPixels: 'The GIF canvas exceeds 4,194,304 pixels. Resize the source image before adding it.',
-      maxFrames: 'The GIF exceeds 500 frames. Choose a single-frame GIF or a static image.',
-      maxTotalFramePixels: 'The GIF exceeds 60,000,000 total frame pixels. Choose a single-frame GIF or a static image.',
+      maxCanvasPixels: `The GIF canvas exceeds ${LIMITS.maxCanvasPixels.toLocaleString('en-US')} pixels. Resize the source image before adding it.`,
+      maxFrames: `The GIF exceeds the ${LIMITS.maxFrames}-frame limit. Choose a single-frame GIF or a static image.`,
+      maxTotalFramePixels: `The GIF exceeds ${LIMITS.maxTotalFramePixels.toLocaleString('en-US')} total frame pixels. Choose a single-frame GIF or a static image.`,
     }[error.details?.limit];
     throw new Error(`“${file.name}” — ${gifLimit || error.message}`);
   }

@@ -28,6 +28,7 @@ self.onmessage = async ({ data: file }) => {
     const duration = frames.length === 1 ? 0 : frames.reduce((total, frame) => total + frame.delay, 0);
     self.postMessage({ width, height, frameCount: frames.length, duration, preview: new Blob(parts, { type: 'image/gif' }) });
   } catch (error) {
-    self.postMessage({ error: normalizeError(error).code });
+    const failure = normalizeError(error);
+    self.postMessage({ error: { code: failure.code, details: failure.details } });
   }
 };

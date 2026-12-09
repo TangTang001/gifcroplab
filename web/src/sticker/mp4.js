@@ -14,7 +14,7 @@ export function readMp4(buffer, extract) {
       if (!(duration > 0)) throw new Error('This MP4 has no readable duration.');
       if (duration > MAX_VIDEO_MS) throw new Error('Choose an MP4 that is 30 seconds or shorter.');
       if (!(width > 0 && height > 0 && width * height <= LIMITS.maxCanvasPixels)) {
-        throw new Error('Video dimensions are too large. Try an MP4 at 1080p.');
+        throw new Error(`The video canvas must have valid dimensions and fit within ${LIMITS.maxCanvasPixels.toLocaleString('en-US')} pixels per frame. Try an MP4 at 1080p.`);
       }
       const rotation = Math.round(Math.atan2(track.matrix[1], track.matrix[0]) * 2 / Math.PI) * 90;
       const portrait = Math.abs(rotation) === 90;

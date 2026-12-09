@@ -56,7 +56,9 @@ function openGIF(file) {
   status.textContent = 'Reading GIF…';
 
   try {
-    if (file.size > LIMITS.maxFileBytes) throw new GifError('RESOURCE_LIMIT');
+    if (file.size > LIMITS.maxFileBytes) {
+      throw new GifError('RESOURCE_LIMIT', { limit: 'maxFileBytes', actual: file.size, allowed: LIMITS.maxFileBytes });
+    }
     if (typeof Worker === 'undefined') throw new GifError('UNSUPPORTED_ENV');
     worker = new Worker(new URL('./gif/editor-preview-worker.js', import.meta.url), { type: 'module' });
     timer = setTimeout(() => showError(new GifError('TIMEOUT')), LIMITS.timeoutMs);
@@ -67,7 +69,7 @@ function openGIF(file) {
     worker.onmessageerror = () => showError(new GifError('PROCESSING_FAILED'));
     worker.onmessage = async ({ data }) => {
       if (current !== selection) return;
-      if (data.error) return showError(new GifError(data.error));
+      if (data.error) return showError(new GifError(data.error.code, data.error.details));
 
       worker.terminate();
       worker = undefined;

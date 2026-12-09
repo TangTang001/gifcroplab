@@ -15,9 +15,25 @@ export const MESSAGES = Object.freeze({
   PROCESSING_FAILED: 'This GIF could not be processed. Please try another file.',
 });
 
+function resourceLimitMessage({ limit, allowed } = {}) {
+  const maximum = allowed?.toLocaleString('en-US');
+  switch (limit) {
+    case 'maxFileBytes':
+      return `This GIF exceeds the file size limit of ${allowed / 1024 ** 2} MiB. Choose a smaller file.`;
+    case 'maxCanvasPixels':
+      return `The GIF canvas exceeds ${maximum} pixels per frame. Choose a GIF with smaller dimensions.`;
+    case 'maxFrames':
+      return `This GIF exceeds the ${maximum}-frame limit. Choose a shorter GIF or reduce its frame count.`;
+    case 'maxTotalFramePixels':
+      return `This GIF exceeds ${maximum} total frame pixels (width × height × frame count). Choose a GIF with smaller dimensions or fewer frames.`;
+    default:
+      return MESSAGES.RESOURCE_LIMIT;
+  }
+}
+
 export class GifError extends Error {
   constructor(code, details) {
-    super(MESSAGES[code] || MESSAGES.PROCESSING_FAILED);
+    super(code === 'RESOURCE_LIMIT' ? resourceLimitMessage(details) : MESSAGES[code] || MESSAGES.PROCESSING_FAILED);
     this.name = 'GifError';
     this.code = code;
     this.details = details;

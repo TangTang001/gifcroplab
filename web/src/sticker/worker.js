@@ -116,6 +116,6 @@ self.onmessage = async ({ data: { buffer, kind, clip } }) => {
     const result = await encodeSticker(frames);
     self.postMessage(result, [result.bytes.buffer]);
   } catch (error) {
-    self.postMessage({ error: error.code ? 'This GIF could not be read or exceeds the processing limits.' : error.message || 'The file could not be processed.' });
+    self.postMessage({ error: error.message || 'The file could not be processed.' });
   }
 };

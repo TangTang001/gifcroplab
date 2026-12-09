@@ -5,6 +5,6 @@ export const LIMITS = Object.freeze({
   maxFileBytes: MAX_INPUT_MIB * 1024 ** 2,
   maxCanvasPixels: 4_194_304,
   maxFrames: 500,
-  maxTotalFramePixels: 60_000_000,
+  maxTotalFramePixels: 90_000_000,
   timeoutMs: 60_000,
 });

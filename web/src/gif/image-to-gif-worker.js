@@ -24,7 +24,7 @@ async function inspect(files, sourcePixels) {
       if (limit) throw new Error(`“${file.name}” — ${limit}`);
       sourcePixels += width * height;
       if (sourcePixels > LIMITS.maxTotalFramePixels) {
-        throw new Error(`The source images total ${sourcePixels.toLocaleString('en-US')} pixels. The limit is 60,000,000. Choose fewer images or resize them before adding them.`);
+        throw new Error(`The source images total ${sourcePixels.toLocaleString('en-US')} pixels. The limit is ${LIMITS.maxTotalFramePixels.toLocaleString('en-US')}. Choose fewer images or resize them before adding them.`);
       }
       const scale = Math.min(1, 80 / Math.max(width, height));
       const canvas = new OffscreenCanvas(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));

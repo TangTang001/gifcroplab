@@ -336,7 +336,7 @@ form.addEventListener('submit', async event => {
   if (limit) return setMessage(limit, true);
   const pixels = width * height * count;
   if (pixels > LIMITS.maxTotalFramePixels) {
-    return setMessage(`The output would use ${pixels.toLocaleString('en-US')} total frame pixels. The limit is 60,000,000. ${advice} You can also remove images.`, true);
+    return setMessage(`The output would use ${pixels.toLocaleString('en-US')} total frame pixels. The limit is ${LIMITS.maxTotalFramePixels.toLocaleString('en-US')}. ${advice} You can also remove images.`, true);
   }
   const settings = {
     width, height, fit: fit.value, background: outputBackground(),
