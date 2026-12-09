@@ -2,8 +2,6 @@ import { GIFEncoder, applyPalette, quantize } from 'gifenc';
 import { LIMITS } from '../config.js';
 import { canvasError, inspectImage } from './image-source.js';
 
-const MAX_OUTPUT_MIB = 20;
-
 async function decode(file, type) {
   try {
     return await createImageBitmap(file.slice(0, file.size, type));
@@ -72,8 +70,8 @@ async function encode(items, { width, height, fit, background, delay, repeat }) 
       for (let i = 0; i < pixels.length; i++) pixels[i] = data[4 * i + 3] ? pixels[i] + 1 : 0;
     }
     encoder.writeFrame(pixels, width, height, { palette, delay, repeat, transparent, transparentIndex: 0, dispose: transparent ? 2 : 1 });
-    if (encoder.bytesView().length + 1 > MAX_OUTPUT_MIB * 1024 ** 2) {
-      throw new Error(`The output GIF exceeds ${MAX_OUTPUT_MIB} MiB. Use a smaller output width or fewer images.`);
+    if (encoder.bytesView().length + 1 > LIMITS.maxFileBytes) {
+      throw new Error('The output GIF exceeds 20 MiB. Use a smaller output width or fewer images.');
     }
   }
   encoder.finish();

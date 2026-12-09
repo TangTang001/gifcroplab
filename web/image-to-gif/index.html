@@ -82,7 +82,7 @@
         <div class="stage drop-stage image-drop" id="stage">
           <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" multiple hidden>
           <button class="drop-upload" id="choose" type="button" aria-describedby="file-help">
-            <span class="button primary">Choose images</span><span id="file-help">Or drop files here. JPG, PNG, WebP, or single-frame GIF. Up to 50 MiB each.</span>
+            <span class="button primary">Choose images</span><span id="file-help">Or drop files here. JPG, PNG, WebP, or single-frame GIF. Up to 20 MiB each.</span>
           </button>
           <figure class="image-preview" id="selected-preview" hidden>
             <div class="preview-space">
@@ -246,7 +246,7 @@
     <div><h2>Frequently asked questions</h2></div>
     <div class="faq-items">
       <details><summary>Do I have to upload my images?</summary><p>No. Images are read and combined in your browser. Your files stay on your device.</p></details>
-      <details><summary>How many images can I add?</summary><p>Add 2–20 images. Each source file can be up to 50 MiB.</p></details>
+      <details><summary>How many images can I add?</summary><p>Add 2–20 images. Each source file can be up to 20 MiB.</p></details>
       <details><summary>Can the GIF have a transparent background?</summary><p>Yes. Choose Contain and Transparent to keep the padding clear. GIF pixels are fully transparent or fully opaque.</p></details>
       <details><summary>How large will my GIF be?</summary><p>File size depends on the output dimensions, frame count, and image detail. Check the result panel for the exact size. If it is too large, try a smaller width or <a class="related-tool" href="/compress-gif/">compress the GIF</a>.</p></details>
       <details><summary>Can I change the animation speed?</summary><p>Yes. Set the time each frame stays on screen, from 0.05 to 10 seconds. Shorter times play faster.</p></details>
@@ -255,7 +255,7 @@
   </section>
   <section class="support-section" aria-labelledby="limits-title">
     <h2 id="limits-title">Supported files and processing limits</h2>
-    <p>Use 2–20 JPG, PNG, WebP, or single-frame GIF images. Each source image can be up to 50 MiB and the output GIF can be up to 20 MiB. Each image or output frame can be up to 4,194,304 pixels. The source images and the output frames each have a combined limit of 60,000,000 pixels. Processing stops after 60 seconds. Try fewer images, a smaller output width, or smaller source files if the editor reports a limit.</p>
+    <p>Use 2–20 JPG, PNG, WebP, or single-frame GIF images. The limit is 20 MiB per file and 4,194,304 pixels per image or output frame. The source images and the output frames each have a combined limit of 60,000,000 pixels. Processing stops after 60 seconds. Try fewer images, a smaller output width, or smaller source files if the editor reports a limit.</p>
   </section>
   <section class="support-section" aria-labelledby="related-title">
     <h2 id="related-title">Related GIF tools</h2>
