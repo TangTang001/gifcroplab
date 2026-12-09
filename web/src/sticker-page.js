@@ -1,4 +1,4 @@
-import { MAX_CLIP_MS, MIN_CLIP_MS, MAX_FILE_BYTES, STICKER_SIZE, squareCrop } from './sticker/settings.js';
+import { FILE_SIZE_ERROR, MAX_CLIP_MS, MIN_CLIP_MS, MAX_FILE_BYTES, STICKER_SIZE, squareCrop } from './sticker/settings.js';
 import { receiveEditorGIF } from './gif/editor-transfer.js';
 
 const $ = id => document.getElementById(id);
@@ -225,7 +225,7 @@ async function openFile(selected, example = false) {
       if (!response.ok) throw new Error('Could not load the sample. Try again or choose a GIF.');
       selected = new File([await response.blob()], sampleName, { type: 'image/gif' });
     }
-    if (selected.size > MAX_FILE_BYTES) throw new Error('Choose a file of 20 MB or less.');
+    if (selected.size > MAX_FILE_BYTES) throw new Error(FILE_SIZE_ERROR);
     const buffer = await selected.arrayBuffer();
     const header = new TextDecoder().decode(buffer.slice(0, 8));
     const kind = header.startsWith('GIF87a') || header.startsWith('GIF89a') ? 'gif'

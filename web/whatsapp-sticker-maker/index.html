@@ -94,7 +94,7 @@
       <div class="canvas-column">
         <div class="file-bar"><span class="file-name"><svg aria-hidden="true"><use href="#i-image"/></svg><span id="filename">No file selected</span></span><span id="file-summary"></span></div>
         <div class="stage drop-stage compression-stage" id="stage">
-          <div id="upload-prompt" class="upload-prompt"><button class="drop-upload" id="choose" type="button" aria-label="Choose a GIF or MP4" aria-describedby="local-file-note"><span class="button primary">Choose a GIF or MP4</span><span id="local-file-note">Drop a file here. Up to 20 MB, with MP4s up to 30 seconds.</span></button></div>
+          <div id="upload-prompt" class="upload-prompt"><button class="drop-upload" id="choose" type="button" aria-label="Choose a GIF or MP4" aria-describedby="local-file-note"><span class="button primary">Choose a GIF or MP4</span><span id="local-file-note">Drop a file here. Up to 50 MiB, with MP4s up to 30 seconds.</span></button></div>
           <div class="sticker-source" id="source-frame" hidden>
             <img id="original" alt="Selected GIF clip" draggable="false" hidden>
             <video id="original-video" aria-label="Original video frame at the selected time" muted playsinline preload="auto" hidden></video>
@@ -179,7 +179,7 @@
   <section id="how-it-works" class="how-section home-how">
     <div class="how-intro"><h2>How to turn a video or GIF into a WhatsApp sticker</h2></div>
     <ol class="steps">
-      <li><span>01</span><div><h3>Choose a GIF or MP4</h3><p>Select an animated GIF or an H.264 MP4 of up to 30 seconds. Files can be up to 20 MB.</p></div></li>
+      <li><span>01</span><div><h3>Choose a GIF or MP4</h3><p>Select an animated GIF or an H.264 MP4 of up to 30 seconds. Files can be up to 50 MiB.</p></div></li>
       <li><span>02</span><div><h3>Trim and frame the clip</h3><p>For your own file, the editor starts with a centered square and up to the first 3 seconds. Drag the timeline handles to select the moment, then move the crop box to keep the subject in view.</p></div></li>
       <li><span>03</span><div><h3>Preview and download</h3><p>Make the sticker and check the whole loop. Download the animated WebP without a watermark.</p></div></li>
     </ol>
@@ -232,7 +232,7 @@
       </div>
       <div>
         <h3>Check the file format if the source will not open</h3>
-        <p>The editor accepts animated GIFs and H.264 video inside MP4 files, up to 20 MB. An MP4 extension by itself does not identify the video codec. If the editor asks for H.264, export the source with that codec in your video editor, then choose the new file. MP4 sources must be no longer than 30 seconds before you load them. If a long recording contains the reaction you want, save a short excerpt first and use the timeline here to make the final cut. Large video dimensions can also hit browser processing limits, so try a 1080p copy if the original is rejected.</p>
+        <p>The editor accepts animated GIFs and H.264 video inside MP4 files, up to 50 MiB. An MP4 extension by itself does not identify the video codec. If the editor asks for H.264, export the source with that codec in your video editor, then choose the new file. MP4 sources must be no longer than 30 seconds before you load them. If a long recording contains the reaction you want, save a short excerpt first and use the timeline here to make the final cut. Large video dimensions can also hit browser processing limits, so try a 1080p copy if the original is rejected.</p>
       </div>
     </div>
   </section>
@@ -261,7 +261,7 @@
     <div class="faq-items">
       <details><summary>Can I convert a GIF to a WhatsApp sticker?</summary><p>Yes. Choose an animated GIF and export it as animated WebP. To keep working in GIF format, use the <a class="related-tool" href="/">GIF Cropper</a> or <a class="related-tool" href="/compress-gif/">GIF Compressor</a>.</p></details>
       <details><summary>Can I convert a GIF or video to a sticker without an app on a PC?</summary><p>Yes. For GIF to sticker conversion, choose an animated GIF. For video to sticker conversion, choose an H.264 MP4 in a browser that supports H.264 decoding with WebCodecs. Trim and crop the clip, then download the animated WebP directly from the browser. To use it in WhatsApp, see the <a class="related-tool" href="#using-in-whatsapp">sticker pack instructions</a>.</p></details>
-      <details><summary>How long can my video be?</summary><p>Choose an H.264 MP4 up to 30 seconds and 20 MB. The first 3 seconds are selected by default, and you can trim any clip up to 10 seconds. MP4 conversion requires a browser with H.264 support in WebCodecs.</p></details>
+      <details><summary>How long can my video be?</summary><p>Choose an H.264 MP4 up to 30 seconds and 50 MiB. The first 3 seconds are selected by default, and you can trim any clip up to 10 seconds. MP4 conversion requires a browser with H.264 support in WebCodecs.</p></details>
       <details><summary>Will my sticker have a transparent background?</summary><p>The editor preserves transparency already present in a GIF. A normal MP4 keeps its original background inside the square crop.</p></details>
       <details><summary>Are my files uploaded?</summary><p>Processing happens in your browser. The GIF or video stays on your device.</p></details>
       <details><summary>Does a video sticker include sound?</summary><p>The WebP stores image frames. Choose a moment that makes sense from the movement, expression, or text already visible in the source.</p></details>

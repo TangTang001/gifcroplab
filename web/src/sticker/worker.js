@@ -1,6 +1,6 @@
 import { composedGifFrames, cropA } from '../gif/engine-a.js';
 import { inspectGIF } from '../gif/inspect.js';
-import { MAX_CLIP_MS, MIN_CLIP_MS, MAX_FILE_BYTES, STICKER_SIZE, squareCrop } from './settings.js';
+import { FILE_SIZE_ERROR, MAX_CLIP_MS, MIN_CLIP_MS, MAX_FILE_BYTES, STICKER_SIZE, squareCrop } from './settings.js';
 
 function inspectAnimation(buffer) {
   const gif = inspectGIF(buffer);
@@ -72,7 +72,7 @@ function renderGif(buffer, gif, delays, start, end, add) {
 
 self.onmessage = async ({ data: { buffer, kind, clip } }) => {
   try {
-    if (buffer.byteLength > MAX_FILE_BYTES) throw new Error('Choose a file of 20 MB or less.');
+    if (buffer.byteLength > MAX_FILE_BYTES) throw new Error(FILE_SIZE_ERROR);
     const mp4 = kind === 'mp4' ? await import('./mp4.js') : undefined;
     const { meta, gif, delays, track, samples } = mp4 ? await mp4.readMp4(buffer, Boolean(clip)) : inspectAnimation(buffer);
     if (!clip) {
