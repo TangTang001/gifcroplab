@@ -1,10 +1,10 @@
-import { LIMITS } from '../config.js';
+import { LIMITS, MAX_INPUT_MIB } from '../config.js';
 import { inspectGIF } from './inspect.js';
 
 export const MAX_IMAGES = 20;
 
 export function fileSizeError(file) {
-  return `“${file.name}” is ${(file.size / 1024 ** 2).toFixed(2)} MiB. The limit is 20 MiB per file. Choose a smaller image.`;
+  return `“${file.name}” is ${(file.size / 1024 ** 2).toFixed(2)} MiB. The limit is ${MAX_INPUT_MIB} MiB per file. Choose a smaller image.`;
 }
 
 export function canvasError(width, height, advice) {

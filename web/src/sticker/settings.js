@@ -1,5 +1,8 @@
+import { LIMITS, MAX_INPUT_MIB } from '../config.js';
+
 export const STICKER_SIZE = 512;
-export const MAX_FILE_BYTES = 20_000_000;
+export const MAX_FILE_BYTES = LIMITS.maxFileBytes;
+export const FILE_SIZE_ERROR = `Choose a file of ${MAX_INPUT_MIB} MiB or less.`;
 export const MAX_VIDEO_MS = 30_000;
 export const MIN_CLIP_MS = 16;
 export const MAX_CLIP_MS = 10_000;
