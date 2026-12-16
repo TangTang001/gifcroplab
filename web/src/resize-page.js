@@ -1,5 +1,5 @@
 import { GifClient, readGIFFile } from './gif/client.js';
-import { receiveEditorGIF } from './gif/editor-transfer.js';
+import { bindResultGIF, receiveEditorGIF } from './gif/editor-transfer.js';
 import { GifError, normalizeError } from './gif/errors.js';
 import { inspectGIF } from './gif/inspect.js';
 import { scaleDimension, validateResize } from './gif/resize.js';
@@ -43,7 +43,12 @@ function setBusy(value) {
   $('editor').setAttribute('aria-busy', String(busy));
 }
 
+let resultBlob;
+bindResultGIF(download, () => resultBlob);
+
 function clearResult() {
+  resultBlob = null;
+  download.closest('.result-filled').querySelector('.transfer-error')?.remove();
   if (resultURL) URL.revokeObjectURL(resultURL);
   resultURL = undefined;
   preview.removeAttribute('src');
@@ -317,7 +322,8 @@ form.onsubmit = async event => {
   message('Resizing GIF…');
   try {
     const { bytes, meta } = await client.resize(source.buffer, target);
-    resultURL = URL.createObjectURL(new Blob([bytes], { type: 'image/gif' }));
+    resultBlob = new Blob([bytes], { type: 'image/gif' });
+    resultURL = URL.createObjectURL(resultBlob);
     preview.src = resultURL;
     await preview.decode();
     download.href = resultURL;

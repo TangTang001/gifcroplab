@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/src/styles.css">
+<link rel="stylesheet" href="/src/head-bop.css">
+<title>Headbop Animation Maker – Free Head Bop GIF Maker</title>
+<meta name="description" content="Make a headbop animation online for free. Turn photos into a head bop GIF with automatic head cutouts, adjustable speed, transparent backgrounds and no watermark.">
+<link rel="canonical" href="https://gifcroplab.com/head-bop-animation-maker/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/logo-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GIF Crop Lab">
+<meta property="og:title" content="Headbop Animation Maker – Free Head Bop GIF Maker">
+<meta property="og:description" content="Make a headbop animation online for free. Turn photos into a head bop GIF with automatic head cutouts, adjustable speed, transparent backgrounds and no watermark.">
+<meta property="og:url" content="https://gifcroplab.com/head-bop-animation-maker/"><meta property="og:image" content="https://gifcroplab.com/social-head-bop-animation-maker.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Head Bop Animation Maker with a white outlined portrait sticker">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Headbop Animation Maker – Free Head Bop GIF Maker"><meta name="twitter:description" content="Make a headbop animation online for free. Turn photos into a head bop GIF with automatic head cutouts, adjustable speed, transparent backgrounds and no watermark."><meta name="twitter:image" content="https://gifcroplab.com/social-head-bop-animation-maker.png">
+<meta name="twitter:image:alt" content="Head Bop Animation Maker with a white outlined portrait sticker">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Head Bop Animation Maker",
+      "url": "https://gifcroplab.com/head-bop-animation-maker/",
+      "description": "Make a headbop animation online for free. Turn photos into a head bop GIF with automatic head cutouts, adjustable speed, transparent backgrounds and no watermark.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": 0
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GIF Cropper",
+          "item": "https://gifcroplab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Head Bop Animation Maker",
+          "item": "https://gifcroplab.com/head-bop-animation-maker/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#editor">Skip to the editor</a>
+<svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+</defs></svg>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="/" aria-label="GIF Crop Lab home"><span class="brand-icon"><svg><use href="#i-crop"/></svg></span><span>GIF Crop <span class="brand-accent">Lab</span></span></a>
+  <nav class="tool-navigation" aria-label="Main navigation"><!-- gif-cropper-link --><details class="gif-tools"><summary>GIF Tools</summary><div class="gif-tools-links"><!-- gif-editor-link --><a href="/crop-gif-to-circle/">Circle GIF Cropper</a><a href="/resize-gif/">Resize GIF</a><a href="/compress-gif/">Compress GIF</a><a href="/whatsapp-sticker-maker/">Sticker Maker</a><a href="/image-to-gif/">Image to GIF</a></div></details><a class="section-link" href="#how-it-works">How it works</a><a class="section-link" href="#questions">FAQ</a></nav>
+  <span class="local-note"><svg><use href="#i-lock"/></svg> Files stay on your device</span>
+</div></header>
+<main class="resize-page">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">GIF Cropper</a></li><li aria-current="page">Head Bop Animation Maker</li></ol></nav>
+<section class="intro"><h1>Head Bop Animation Maker</h1>
+<p class="intro-description">Create a free headbop animation from 1–4 photos. Make faces bop to the beat, remove backgrounds and download a silent, looping GIF.</p></section>
+<section id="editor" class="workspace" aria-label="Head bop editor">
+<div class="workspace-top">
+<div class="workspace-title"><span class="step-number">01</span><!-- editor-heading --></div>
+<input hidden type="file" id="files" multiple accept="image/png,image/jpeg,image/webp,image/gif">
+
+
+</div>
+<p class="file-error" role="alert" id="error"></p>
+<div class="editor-grid" id="panels">
+<div class="canvas-column" id="input-area">
+<div class="file-bar">
+<span class="file-name"><svg aria-hidden="true"><use href="#i-image"/></svg><span id="filename">No photos selected</span></span>
+<div id="actions" hidden><button class="plain" id="clear">Clear</button> <button id="add" class="button primary small">Add photos</button></div>
+</div>
+<div class="stage drop-stage compression-stage" id="stage">
+<div class="upload-prompt"><button class="drop-upload" id="choose" type="button" aria-describedby="file-help">
+<span class="button primary">Choose photos</span>
+<span id="file-help">Or drop 1–4 photos here. JPG, PNG, WebP or still GIF. Up to 50 MiB each.</span>
+</button></div></div>
+<div class="bop-stage" id="work" hidden>
+<div class="panel">
+<h3>Crop face</h3>
+<div id="faces"></div>
+<div id="styles" hidden role="group" aria-label="Face style">
+<button data-style="original">Original</button><button data-style="cutout">Cutout</button><button data-style="sticker">Sticker</button>
+</div>
+<canvas id="crop" width="400" height="400" tabindex="0" aria-label="Move photo with arrow keys"></canvas>
+<span id="crop-hint">Drag or use arrow keys to center the face.</span>
+<label>Zoom <output id="scale"></output><input type="range" id="zoom" min="100" max="500"></label>
+<label hidden id="outline-label">White outline <output id="outline-value"></output><input id="outline" type="range" min="2" max="24" value="13"></label>
+<button hidden class="plain" id="refine">Refine edges</button>
+<button class="plain" id="remove">Remove photo</button>
+</div>
+<div class="panel live">
+<h3>Live preview <button id="pause" class="plain">Pause</button></h3>
+<canvas id="view" width="256" height="256" aria-label="Live head bop preview"></canvas>
+<span id="preview-info"></span>
+</div>
+</div>
+<div class="canvas-foot"><span><i class="live-dot"></i>Photos stay on your device</span></div>
+</div>
+<div class="panel settings">
+<h3>Animation settings</h3>
+<label>Mode<select id="mode" aria-describedby="mode-help">
+<option value="combo" data-help="Take turns, then nod together for four beats.">Combo</option>
+<option value="queue" data-help="One face nods per beat, from left to right.">Take turns</option>
+<option value="together" data-help="Everyone nods in the same direction on every beat.">All together</option>
+<option value="solo" data-help="Only the selected face appears in your GIF.">Solo</option>
+</select></label>
+<div id="mode-help"></div>
+<label>Speed <output id="tempo"></output><input id="speed" type="range" min="60" max="180" step="5" value="120"></label>
+<label>Amplitude <output id="amount"></output><input id="amp" type="range" min="5" max="100" value="65"></label>
+<label>Background<select id="bg"><option value="">Transparent</option><option value="#ffffff">White</option><option value="#191a30">Midnight</option><option value="#ffe6ae">Peach</option></select></label>
+<label>GIF size<select id="size"><option>112</option><option>128</option><option selected>256</option><option>512</option></select></label>
+<button class="button primary" id="make" disabled>Create GIF</button>
+<p class="processing-status" role="status" id="notice"></p>
+</div>
+</div>
+</section>
+<section class="workspace result-section" id="preview" aria-labelledby="preview-title">
+  <div class="workspace-top"><div class="workspace-title"><span class="step-number">02</span><h2 id="preview-title">Your head bop GIF</h2></div></div>
+  <div class="result-empty" id="result-empty">
+    <span class="result-placeholder"><svg aria-hidden="true"><use href="#i-image"/></svg></span>
+    <div><h3>No GIF yet</h3><p>Select Create GIF to see the final animation and download it here.</p></div>
+  </div>
+  <div class="result-filled" id="result-filled" hidden>
+    <div class="result-image"><img id="encoded" alt="Your exported head bop GIF"></div>
+    <div class="result-details">
+      <h3>Your GIF is ready</h3>
+      <p id="result-info"></p>
+      <a class="button primary" id="save" download="head-bop.gif"><svg aria-hidden="true"><use href="#i-download"/></svg>Download GIF</a>
+      <p class="result-helper" id="next-tools">Keep editing this GIF without uploading it again. You can
+        <a href="/">crop it</a>, <a href="/crop-gif-to-circle/">make a round avatar</a>,
+        <a href="/resize-gif/">resize it</a>, <a href="/compress-gif/">compress it</a>
+        or <a href="/whatsapp-sticker-maker/">turn it into a WhatsApp sticker</a>.</p>
+    </div>
+  </div>
+</section>
+<dialog id="loading" aria-label="Processing photo"><p role="status">Cutting out your face on this device…<br>First use loads about 25 MB of tools.</p><button class="button" id="cancel-cut">Cancel</button></dialog>
+<dialog id="touchup" aria-labelledby="refine-title">
+<h2 id="refine-title">Refine edges</h2>
+<div class="tools">
+<button id="erase" aria-pressed="true">Erase</button><button id="restore" aria-pressed="false">Restore</button>
+<button id="pan">Pan</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset-mask">Reset</button>
+</div>
+<p id="paint-error" role="alert"></p><div id="paint-space"><canvas width="768" height="768" id="paint" aria-label="Brush over the photo to edit the cutout"></canvas></div>
+<div class="tools"><label>Brush size<input id="brush" type="range" min="2" max="100" value="30"></label>
+<label>Zoom<input id="magnify" type="range" min="100" max="300" value="100"></label></div>
+<div class="tools"><button id="discard">Cancel</button><button class="button primary" id="apply">Apply changes</button></div>
+</dialog>
+<section class="crop-example crop-use-cases sticker-examples" id="samples" aria-labelledby="sample-title">
+<h2 id="sample-title">Head bop animation examples</h2>
+<article class="example-card" data-example="apple">
+<div class="example-heading">
+<div><h3>A head bop emote</h3><p>Try a headbop animation with one illustration. Watch the leaf tip left and right as the face nods. Lower Amplitude to see how a small tilt changes the reaction.</p></div>
+<button class="button example-button" type="button" aria-describedby="apple-label">Try this sample</button>
+</div>
+<div class="example-grid">
+<figure><figcaption><strong>One illustration</strong></figcaption><canvas width="480" height="300" aria-label="One illustration"></canvas></figure>
+<svg class="example-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+<figure><figcaption><strong id="apple-label">Solo</strong><span>100 BPM</span></figcaption><canvas width="300" height="300" aria-label="Solo"></canvas></figure>
+</div></article>
+<article class="example-card" data-example="trio">
+<div class="example-heading">
+<div><h3>A group headbop meme</h3><p>The apple starts, the bear follows and the chick gets the last solo beat. Then all three nod together. Switch to Take turns to see how the animation feels without the group ending.</p></div>
+<button class="button example-button" type="button" aria-describedby="trio-label">Try this sample</button>
+</div>
+<div class="example-grid">
+<figure><figcaption><strong>Three illustrations</strong></figcaption><canvas width="480" height="300" aria-label="Three illustrations"></canvas></figure>
+<svg class="example-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+<figure><figcaption><strong id="trio-label">Combo</strong><span>140 BPM</span></figcaption><canvas width="300" height="300" aria-label="Combo"></canvas></figure>
+</div></article>
+<article class="example-card" data-example="photos">
+<div class="example-heading">
+<div><h3>A dancing head GIF from two photos</h3><p>This head bop animation pairs two portraits taken against different backgrounds. A white outline ties the two faces together. Select either portrait in the editor and change its outline while both heads keep moving.</p></div>
+<button class="button example-button" type="button" aria-describedby="photos-label">Try this sample</button>
+</div>
+<div class="example-grid">
+<figure><figcaption><strong>Two portraits</strong></figcaption><canvas width="480" height="300" aria-label="Two portraits"></canvas></figure>
+<svg class="example-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+<figure><figcaption><strong id="photos-label">All together</strong><span>125 BPM</span></figcaption><canvas width="300" height="300" aria-label="All together"></canvas></figure>
+</div></article>
+<p class="sample-credit">Portraits from Unsplash · <a href="https://images.unsplash.com/photo-1500648767791-00dcc994a43e">Photo 1</a> · <a href="https://images.unsplash.com/photo-1531123897727-8f129e1688ce">Photo 2</a></p>
+</section>
+
+<section class="how-section home-how" id="how-it-works">
+  <div class="how-intro"><h2>How to make a head bop animation</h2></div>
+  <ol class="steps">
+    <li><span>01</span><div><h3>Choose one portrait per face</h3>
+      <p>Drop up to four still images into the headbop animation maker. Select a thumbnail to frame that face. Keep the circular crop, remove the background or add a sticker outline.</p></div></li>
+    <li><span>02</span><div><h3>Set the pace of the animation</h3>
+      <p>Pick a mode and watch the live preview. Move Speed to change how often the heads nod. Move Amplitude to change how far they lean on each beat.</p></div></li>
+    <li><span>03</span><div><h3>Save the animation as a GIF</h3>
+      <p>Choose a background and a square size. Click Create GIF and watch the finished animation below the editor. Use the download button to save your loop without a watermark.</p></div></li>
+  </ol>
+</section>
+
+<section class="how-section crop-guide" aria-labelledby="photo-guide">
+  <div class="how-intro"><h2 id="photo-guide">Choose a photo for your headbop animation</h2></div>
+  <div class="crop-tips">
+    <div><h3>Start with the expression</h3>
+      <p>Imagine the reply you want to send. A slow head bop animation with a straight face can look like reluctant agreement. A wide grin at twice the speed can look like someone just heard their favorite song. Try both speeds on the same photo before you change the expression. The eyes and mouth stay still during the animation, so choose a picture that already says most of what you mean.</p></div>
+    <div><h3>Leave room around the hair</h3>
+      <p>For a head bobbing animation, use a photo that includes the top of the head, both ears and the chin. A tight selfie can leave a flat edge where the hair meets the frame. That edge tilts with every nod. If you have a wider shot, start there and zoom in after you see the first loop.</p></div>
+    <div><h3>Match the faces in a group</h3>
+      <p>Use a separate photo for each person. In Original, drag the image inside the circle or use the arrow keys for small adjustments. Line up the eyes at roughly the same height in each crop. Play the group head bop animation and check whether one face looks much closer to the camera. Adjust its zoom until the heads look evenly sized.</p></div>
+  </div>
+</section>
+
+<section class="how-section crop-guide" aria-labelledby="cutout-guide">
+  <div class="how-intro"><h2 id="cutout-guide">Make a transparent head bop GIF or sticker</h2></div>
+  <div class="crop-tips">
+    <div><h3>Compare the same portrait in three styles</h3>
+      <p>Original keeps everything inside the circle. Cutout follows the hair and jaw so the head can move against a transparent background. Sticker adds a white edge. Compare the shoulders and the space around the ears below. The headbop animation maker lets you switch styles on each face independently. For example, you can keep a circular portrait beside a cutout.</p>
+      <div class="bop-comparison">
+        <figure><img src="/examples/head-bop/style-original.png" width="400" height="400" loading="lazy" alt="Circular portrait crop with the blue background and shirt visible"><figcaption>Original</figcaption></figure>
+        <figure><img src="/examples/head-bop/style-cutout.png" width="400" height="400" loading="lazy" alt="The same face with the shoulders and background removed"><figcaption>Cutout</figcaption></figure>
+        <figure><img src="/examples/head-bop/style-sticker.png" width="400" height="400" loading="lazy" alt="White sticker outline around the hair, ears and chin"><figcaption>Sticker</figcaption></figure>
+      </div>
+    </div>
+    <div><h3>Check the edges before adding a border</h3>
+      <p>Pause the head bop animation and inspect the hairline, glasses and hat. If a piece is missing, open Refine edges, zoom in and use Restore to paint it back. Use Erase to remove stray background near the neck. A smaller brush helps around the ears. Apply changes, then watch the head turn both ways. A tiny spot beside the face can become surprisingly visible when it moves.</p></div>
+    <div><h3>Choose a background for your animation</h3>
+      <p>Set Background to Transparent if you want the chat background to show through. The checkerboard marks clear pixels and stays out of the downloaded file. For a dark chat, try Sticker and increase the outline until dark hair stands out. For a light chat, compare the same headbop animation in Cutout. The extra white edge may disappear against white.</p></div>
+  </div>
+</section>
+
+<section class="how-section crop-guide" aria-labelledby="group-guide">
+  <div class="how-intro"><h2 id="group-guide">Time a group head bop animation</h2></div>
+  <div class="crop-tips">
+    <div><h3>Give each person a turn</h3>
+      <p>In a headbop animation with friends, choose Take turns to move from left to right, one face per beat. It works well for a question that gets three different reactions. Put the most expressive face last. If you want to check that person's timing alone, select their thumbnail and switch to Solo. Return to Take turns to bring everyone back into the animation.</p></div>
+    <div><h3>Get everyone nodding in sync</h3>
+      <p>Combo starts with individual turns and follows them with four beats together. With four photos, count the first four beats as introductions and the next four as the group reply. The next round starts with a tilt in the opposite direction. For a shorter headbop animation, choose All together. Everyone moves from the first beat and the loop repeats after two nods.</p></div>
+    <div><h3>How fast should a headbop animation be?</h3>
+      <p>At 60 BPM, a solo head takes one second per nod. At 120 BPM, the same face nods twice a second. Try 90 BPM with a gentle tilt for a quiet yes, or 150 BPM with a larger tilt for a dancing head GIF. If the movement feels rushed, slow it down first. Compare the same head bop animation at two speeds before changing the tilt. If it feels exaggerated, keep the beat and reduce Amplitude.</p></div>
+  </div>
+</section>
+
+<section class="how-section crop-guide" aria-labelledby="emote-guide">
+  <div class="how-intro"><h2 id="emote-guide">Size your head bop animation for chat</h2></div>
+  <div class="crop-tips">
+    <div><h3>Check the emote at its actual size</h3>
+      <p>Try 112 or 128 pixels for a small head bop emote. A single face fills most of the square, while four faces share the same width. If the expression gets lost, try Solo or use a closer photo. For a group headbop animation that people will open at a larger size, compare the 256 and 512 pixel versions.</p></div>
+    <div><h3>Keep the animation small enough to share</h3>
+      <p>If your head bop GIF is too large, first try a smaller square. To keep the dimensions, click the compression link under the download button. The compressor opens the finished animation on your device. Watch the compressed loop for changes in the outline and skin tones. You can also switch from Combo to All together if the group only needs to nod in unison.</p></div>
+  </div>
+</section>
+
+<section id="questions" class="faq-section">
+  <div><h2>Headbop Animation Maker FAQ</h2></div>
+  <div class="faq-items">
+    <details><summary>Can I make a head bop animation from one photo?</summary>
+      <p>Yes. Choose a still JPG, PNG, WebP or single-frame GIF. The editor selects Solo for one photo and creates the left and right poses for you. You do not need a second picture or a video of yourself nodding.</p></details>
+    <details><summary>Can I make a head bobbing animation of my cat or dog?</summary>
+      <p>Yes. Keep Original and center your pet's face in the circle. Leave a little room above the ears. For a pet with a transparent background, try a PNG with the background already removed. Automatic head cutouts work best on human portraits.</p></details>
+    <details><summary>Can my headbop animation follow a song?</summary>
+      <p>The animation exports as a silent GIF, with no MP4 or audio track. If you know the tempo, set Speed to the closest available BPM between 60 and 180. The headbop animation maker uses that setting for every beat. It cannot detect the tempo from a song.</p></details>
+    <details><summary>Why does the animation look different after export?</summary>
+      <p>GIF pixels are either transparent or opaque. Fine hair and soft shadows can look sharper after export. Check the downloaded animation against the background where you plan to use it. A thin sticker outline can make uneven edges less noticeable.</p></details>
+    <details><summary>Can I use my head bop GIF as a WhatsApp sticker?</summary>
+      <p>Yes. Export your animation, then follow the WhatsApp sticker link under the download button. The WhatsApp Sticker Maker opens your animation so you can frame the head and export an animated WebP. Choosing Sticker in this editor only adds the white outline.</p></details>
+    <details><summary>Is the Head Bop Animation Maker free and private?</summary>
+      <p>Yes. You can create and download your animation without an account. The editor processes photos in your browser. The first time you choose Cutout or Sticker for your own photo, it downloads about 25 MB of processing tools. Your photo stays on your device.</p></details>
+  </div>
+</section>
+</main>
+<footer><a class="brand footer-brand" href="/"><svg><use href="#i-crop"/></svg> GIF Crop Lab</a><a href="/privacy/">Privacy</a><a href="/licenses/">Licenses</a><a href="mailto:ciel@gifcroplab.com">Contact</a></footer>
+<script type="module" src="/src/tool-navigation.js"></script>
+<script type="module" src="/src/head-bop.js"></script>
+</body></html>

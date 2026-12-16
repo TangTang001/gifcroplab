@@ -50,6 +50,13 @@
     "inputs": ["examples/avatar-cat-before.png", "examples/avatar-robot-before.png"]
   },
   {
+    "path": "/head-bop-animation-maker/",
+    "output": "social-head-bop-animation-maker.png",
+    "title": "Head Bop Animation Maker",
+    "subtitle": "Make a looping GIF from up to four photos.",
+    "preview": "examples/head-bop/style-sticker.png"
+  },
+  {
     "path": "/privacy/",
     "output": "social-privacy.png",
     "title": "Privacy",

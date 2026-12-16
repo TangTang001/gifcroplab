@@ -1,3 +1,4 @@
+import { bindResultGIF } from './gif/editor-transfer.js';
 import { LIMITS } from './config.js';
 import { MAX_IMAGES, canvasError, fileSizeError } from './gif/image-source.js';
 
@@ -61,7 +62,12 @@ function updateSettings() {
   previewCanvas.dataset.background = outputBackground();
 }
 
+let resultBlob;
+bindResultGIF(download, () => resultBlob);
+
 function clearResult() {
+  resultBlob = null;
+  download.closest('.result-filled').querySelector('.transfer-error')?.remove();
   if (resultURL) URL.revokeObjectURL(resultURL);
   resultURL = null;
   result.removeAttribute('src');
@@ -347,7 +353,8 @@ form.addEventListener('submit', async event => {
       items: items.map(({ file, type }) => ({ file, type })), settings,
     }, count, 'Encoding');
     clearResult();
-    resultURL = URL.createObjectURL(gif);
+    resultBlob = gif;
+    resultURL = URL.createObjectURL(resultBlob);
     result.src = download.href = resultURL;
     const size = gif.size >= 1024 ** 2 ? `${(gif.size / 1024 ** 2).toFixed(2)} MiB`
       : gif.size >= 1024 ? `${(gif.size / 1024).toFixed(1)} KiB` : `${gif.size} bytes`;

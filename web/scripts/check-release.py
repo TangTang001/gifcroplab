@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 dist = root / 'dist'
 origin = 'https://gifcroplab.com'
-pages = {'/': 'index.html', '/gif-editor/': 'gif-editor/index.html', '/crop-gif-to-circle/': 'crop-gif-to-circle/index.html', '/resize-gif/': 'resize-gif/index.html', '/compress-gif/': 'compress-gif/index.html', '/whatsapp-sticker-maker/': 'whatsapp-sticker-maker/index.html', '/image-to-gif/': 'image-to-gif/index.html', '/privacy/': 'privacy/index.html', '/licenses/': 'licenses/index.html'}
+pages = {'/': 'index.html', '/gif-editor/': 'gif-editor/index.html', '/crop-gif-to-circle/': 'crop-gif-to-circle/index.html', '/resize-gif/': 'resize-gif/index.html', '/compress-gif/': 'compress-gif/index.html', '/whatsapp-sticker-maker/': 'whatsapp-sticker-maker/index.html', '/image-to-gif/': 'image-to-gif/index.html', '/head-bop-animation-maker/': 'head-bop-animation-maker/index.html', '/privacy/': 'privacy/index.html', '/licenses/': 'licenses/index.html'}
 cards = json.loads((root / 'scripts/social-cards.json').read_text(encoding='utf-8'))
 card_images = {card['path']: card['output'] for card in cards}
 social_images = set(card_images.values())
@@ -126,7 +126,7 @@ for name, size in image_sizes.items():
     assert data[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', data[16:24]) == size
 
 notices = sorted((root / 'public/licenses').glob('*.txt'))
-assert len(notices) == 9, 'third-party notice count'
+assert len(notices) == 10, 'third-party notice count'
 for source in notices:
     assert source.read_bytes() == (dist / 'licenses' / source.name).read_bytes(), source.name
 files = sorted(str(p.relative_to(dist)).replace('\\', '/') for p in dist.rglob('*') if p.is_file())
@@ -156,7 +156,11 @@ examples |= {
     'examples/sticker-reaction-cat-after.webp',
     'examples/sticker-reaction-cat-after.png',
 }
-expected = set(pages.values()) | {'404.html', 'robots.txt', 'sitemap.xml', '_headers', 'favicon.svg'} | set(image_sizes) | {'licenses/' + p.name for p in notices} | source_files | examples
+examples |= {f'examples/head-bop/portrait-{name}.{ext}' for name in 'ab' for ext in ('jpg','png')}
+examples |= {f'examples/head-bop/style-{style}.png' for style in ('original','cutout','sticker')}
+segmentation = {f'head-segment/{name}' for name in ('worker.js', 'vision_bundle.mjs', 'selfie.tflite')}
+segmentation |= {f'head-segment/vision_wasm{variant}_internal.{ext}' for variant in ('', '_nosimd') for ext in ('js','wasm')}
+expected = segmentation | set(pages.values()) | {'404.html', 'robots.txt', 'sitemap.xml', '_headers', 'favicon.svg'} | set(image_sizes) | {'licenses/' + p.name for p in notices} | source_files | examples
 assert {p for p in files if not p.startswith('assets/')} == expected
 webp_wasm, = [p for p in files if p.startswith('assets/webp-wasm-') and p.endswith('.wasm')]
 assert (dist / webp_wasm).read_bytes().startswith(b'\x00asm')

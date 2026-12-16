@@ -1,5 +1,5 @@
 import { GifClient, readGIFFile } from './gif/client.js';
-import { receiveEditorGIF } from './gif/editor-transfer.js';
+import { bindResultGIF, receiveEditorGIF } from './gif/editor-transfer.js';
 import { inspectGIF } from './gif/inspect.js';
 import { GifError, normalizeError } from './gif/errors.js';
 import { imagePoint, move, resize, squareRect, dimensions } from './crop/geometry.js';
@@ -27,7 +27,12 @@ function message(text, error = false) {
   $('status').setAttribute('role', error ? 'alert' : 'status');
   $('status').textContent = text; $('status').classList.toggle('error', error);
 }
+let resultBlob;
+bindResultGIF($('download'), () => resultBlob);
+
 function clearResult() {
+  resultBlob = null;
+  $('download').closest('.result-filled').querySelector('.transfer-error')?.remove();
   if (resultURL) URL.revokeObjectURL(resultURL);
   resultURL = undefined;
   for (const attribute of ['src', 'width', 'height']) $('result').removeAttribute(attribute);
@@ -271,7 +276,8 @@ $('crop').onclick = async () => {
   try {
     const result = await client.run(buffer, { ...selection }, shape);
     if (id !== taskId) return;
-    resultURL = URL.createObjectURL(new Blob([result.bytes], { type: 'image/gif' }));
+    resultBlob = new Blob([result.bytes], { type: 'image/gif' });
+    resultURL = URL.createObjectURL(resultBlob);
     $('result').classList.toggle('round-result', shape === 'circle');
     $('result').width = result.meta.width;
     $('result').height = result.meta.height;

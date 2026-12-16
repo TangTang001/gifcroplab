@@ -60,7 +60,41 @@ export function receiveEditorGIF(openFile) {
     editor.inert = false;
     history.replaceState(history.state, '', location.pathname + location.search);
     if (file) openFile(file);
-    else document.getElementById('file-error').textContent = 'Could not open the GIF from GIF Editor. Please choose the file again.';
+    else document.getElementById('file-error').textContent = 'Could not open the transferred GIF. Please choose the file again.';
   });
   return true;
+}
+
+
+// Only links in the finished GIF panel should carry the current download.
+export function bindResultGIF(download, getBlob) {
+  const panel = download.closest('.result-filled');
+  let pending = false;
+  for (const link of panel.querySelectorAll('.result-helper a[href^="/"]')) {
+    if (link.origin !== location.origin) continue;
+    link.addEventListener('click', async event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const blob = getBlob();
+      if (!blob || panel.hidden) return;
+      event.preventDefault();
+      if (pending) return;
+      pending = true;
+      const error = panel.querySelector('.transfer-error');
+      if (error) error.remove();
+      try {
+        const file = new File([blob], download.download, { type: 'image/gif' });
+        const destination = await prepareEditorGIF(file, link.pathname);
+        if (getBlob() === blob && !panel.hidden) location.assign(destination);
+      } catch {
+        if (getBlob() !== blob || panel.hidden) return;
+        const message = document.createElement('p');
+        message.className = 'transfer-error';
+        message.setAttribute('role', 'alert');
+        message.textContent = 'Could not transfer this GIF. Download it, then open it in the other tool.';
+        link.closest('.result-helper').after(message);
+      } finally {
+        pending = false;
+      }
+    });
+  }
 }
