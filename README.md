@@ -8,7 +8,7 @@ Crop, resize, and compress animated GIFs in your browser, or turn a GIF or short
 - [Compress GIF](https://gifcroplab.com/compress-gif/) to reduce the file size of an animated GIF.
 - [WhatsApp Sticker Maker](https://gifcroplab.com/whatsapp-sticker-maker/) to trim and crop a GIF or MP4 and export a 512 × 512 animated WebP.
 
-Questions or feedback? Email [ciel@gifcroplab.com](mailto:ciel@gifcroplab.com).
+Questions or feedback? Email [support@gifcroplab.com](mailto:support@gifcroplab.com).
 
 ## Development and build
 
